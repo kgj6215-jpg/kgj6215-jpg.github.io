@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>포근포근 감자도감 — 요리 도감</title>
+    <!-- 둥근 제목용 Jua, 부드러운 본문용 Gowun Dodum 정식 웹폰트 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet">
+    <!-- 세 페이지가 함께 사용하는 유일한 CSS 파일 -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">본문으로 바로 가기</a>
+
+    <!-- 공통 상단 메뉴 -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="index.html" class="brand-link">
+                <span class="mini-pogeuni" aria-hidden="true"></span>
+                <span class="site-title">포근포근 <span>감자도감</span></span>
+            </a>
+            <nav class="main-nav" aria-label="주 메뉴">
+                <ul class="nav-list">
+                    <li><a href="index.html" class="nav-link">처음</a></li>
+                    <li><a href="cookbook.html" class="nav-link is-current" aria-current="page">요리 도감</a></li>
+                    <li><a href="recommend.html" class="nav-link">상황별 추천</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 도감 상단 영역: 요리사 모자 쓴 포근이 + 4개 식감 앵커 메뉴 -->
+    <section class="sub-hero">
+        <div class="container sub-hero-inner">
+            <div>
+                <span class="section-kicker">총 8가지 감자 레시피 수록</span>
+                <h1>감자 한 알, 이렇게나 다양한 요리</h1>
+                <p>
+                    식감별로 정리한 여덟 가지 감자 요리의 재료와 조리 순서를 확인해 보세요.
+                    아래 버튼을 누르면 원하는 식감 구역이나 한눈에 비교표로 바로 이동합니다.
+                </p>
+
+                <!-- 메인의 식감 카드와 정확히 연결되는 앵커 메뉴 -->
+                <nav class="anchor-bar" aria-label="식감별 구역 바로가기">
+                    <a href="#texture-crispy" class="anchor-pill">바삭바삭</a>
+                    <a href="#texture-fluffy" class="anchor-pill">포슬포슬</a>
+                    <a href="#texture-chewy" class="anchor-pill">쫀득쫀득</a>
+                    <a href="#texture-soft" class="anchor-pill">사르르 부드러운</a>
+                    <a href="#compare-table" class="anchor-pill">한눈에 비교표</a>
+                </nav>
+            </div>
+
+            <!-- 요리사 모자를 쓴 포근이 -->
+            <div class="mascot-stage">
+                <div class="pogeuni pogeuni--chef" aria-label="요리사 모자를 쓴 감자 마스코트 포근이">
+                    <span class="pogeuni-shadow" aria-hidden="true"></span>
+                    <div class="pogeuni-body">
+                        <span class="pogeuni-chef-hat" aria-hidden="true"></span>
+                        <span class="pogeuni-sprout" aria-hidden="true">
+                            <span class="sprout-leaf sprout-leaf--left"></span>
+                            <span class="sprout-leaf sprout-leaf--right"></span>
+                        </span>
+                        <span class="pogeuni-spot pogeuni-spot--1" aria-hidden="true"></span>
+                        <span class="pogeuni-spot pogeuni-spot--2" aria-hidden="true"></span>
+                        <span class="pogeuni-eye pogeuni-eye--left" aria-hidden="true"></span>
+                        <span class="pogeuni-eye pogeuni-eye--right" aria-hidden="true"></span>
+                        <span class="pogeuni-cheek pogeuni-cheek--left" aria-hidden="true"></span>
+                        <span class="pogeuni-cheek pogeuni-cheek--right" aria-hidden="true"></span>
+                        <span class="pogeuni-mouth" aria-hidden="true"></span>
+                        <span class="pogeuni-arm pogeuni-arm--left" aria-hidden="true"></span>
+                        <span class="pogeuni-arm pogeuni-arm--right" aria-hidden="true"></span>
+                        <span class="pogeuni-leg pogeuni-leg--left" aria-hidden="true"></span>
+                        <span class="pogeuni-leg pogeuni-leg--right" aria-hidden="true"></span>
+                    </div>
+                </div>
+                <div class="speech-bubble">
+                    <strong>요리사 포근이가 안내할게!</strong><br>
+                    각 요리 아래의 ‘맛있게 만드는 팁’을 눌러 숨겨 둔 비법도 펼쳐 보고,
+                    어울리는 상황 추천도 이어서 확인해 봐!
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main id="main-content">
+        <!-- 구역 1: 바삭바삭 (감자전, 해시브라운) -->
+        <section id="texture-crispy" class="texture-group">
+            <div class="container">
+                <div class="group-header">
+                    <span class="texture-tag texture-tag--crispy">식감 01 · 바삭바삭</span>
+                    <h2>경쾌하게 바삭한 감자 요리</h2>
+                    <p>노릇노릇한 겉면과 고소한 향이 매력적인 두 가지 요리입니다.</p>
+                </div>
+
+                <div class="dish-stack">
+                    <!-- 1. 감자전 -->
+                    <article id="dish-gamjajeon" class="dish-entry">
+                        <div class="dish-visual">
+                            <div class="illust-frame">
+                                <img src="img/dish-gamjajeon.jpg" alt="접시에 담긴 바삭한 감자전과 파 간장 양념장 일러스트">
+                            </div>
+                        </div>
+
+                        <div class="dish-body">
+                            <div class="dish-title-row">
+                                <h3>1. 감자전</h3>
+                            </div>
+                            <p class="dish-oneliner">생감자를 곱게 갈아 가장자리는 바삭하고 속은 쫀득하게 부쳐 낸 전통 부침 요리입니다.</p>
+
+                            <div class="dish-meta">
+                                <span class="meta-chip">식감: 바삭바삭 · 겉바속쫀</span>
+                                <span class="meta-chip">조리 시간: 약 25분</span>
+                                <span class="meta-chip meta-chip--green">난이도: 쉬움</span>
+                            </div>
+
+                            <div class="dish-details-grid">
+                                <div class="ingredient-box">
+                                    <h4>주요 재료 (2인분 기준)</h4>
+                                    <ul>
+                                        <li>감자 3개 (중간 크기)</li>
+                                        <li>소금 1/2작은술</li>
+                                        <li>식용유 3~4큰술</li>
+                                        <li>초간장(간장 2큰술, 식초 1작은술, 송송 썬 쪽파)</li>
+                                    </ul>
+                                </div>
+                                <div class="steps-box">
+                                    <h4>조리 순서</h4>
+                                    <ol>
+                                        <li>껍질을 벗겨 씻은 감자를 강판에 곱게 간 뒤 체에 밭쳐 10분 정도 물기를 뺍니다.</li>
+                                        <li>빠져나온 감자 물은 윗물만 따라 버리고 바닥에 가라앉은 하얀 전분을 건더기와 섞습니다.</li>
+                                        <li>소금을 넣고 고루 섞은 반죽을 기름 두른 달군 팬에 얇고 둥글게 펼칩니다.</li>
+                                        <li>중약불에서 가장자리가 노릇하게 익을 때까지 구운 뒤 뒤집어 양면을 바삭하게 익힙니다.</li>
+                                    </ol>
+                                </div>
+                            </div>
+
+                            <details class="tip-box">
+                                <summary>맛있게 만드는 팁 펼쳐 보기</summary>
+                                <p>반죽을 너무 두껍게 올리면 속이 질척해집니다. 숟가락 뒷면으로 얇게 펴고 기름을 가장자리에 한 바퀴 둘러 주면 바삭함이 훨씬 살아납니다.</p>
+                            </details>
+
+                            <div class="dish-footer-link">
+                                <a href="recommend.html#scene-rainy" class="btn btn--cream btn--small">어울리는 상황 보기: 비 오는 날 →</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 2. 해시브라운 -->
+                    <article id="dish-hashbrown" class="dish-entry dish-entry--alt">
+                        <div class="dish-visual">
+                            <div class="illust-frame">
+                                <img src="img/dish-hashbrown.jpg" alt="유산지 접시 위에 놓인 노릇한 해시브라운과 케첩 일러스트">
+                            </div>
+                        </div>
+
+                        <div class="dish-body">
+                            <div class="dish-title-row">
+                                <h3>2. 해시브라운</h3>
+                            </div>
+                            <p class="dish-oneliner">잘게 다진 감자를 뭉쳐 노릇하게 튀겨 내 한 입 베어 물면 바삭함이 터지는 간식입니다.</p>
+
+                            <div class="dish-meta">
+                                <span class="meta-chip">식감: 바삭바삭 · 고소함</span>
+                                <span class="meta-chip">조리 시간: 약 30분</span>
+                                <span class="meta-chip meta-chip--green">난이도: 보통</span>
+                            </div>
+
+                            <div class="dish-details-grid">
+                                <div class="ingredient-box">
+                                    <h4>주요 재료 (2인분 · 4개 기준)</h4>
+                                    <ul>
+                                        <li>감자 3개</li>
+                                        <li>감자전분(또는 옥수수전분) 2큰술</li>
+                                        <li>소금 1/2작은술, 후추 약간</li>
+                                        <li>식용유 넉넉히, 케첩 약간</li>
+                                    </ul>
+                                </div>
+                                <div class="steps-box">
+                                    <h4>조리 순서</h4>
+                                    <ol>
+                                        <li>감자를 아주 작게 깍둑썰기해 끓는 물에 3분만 살짝 데친 뒤 체에 밭쳐 물기를 뺍니다.</li>
+                                        <li>키친타월로 물기를 마저 닦고 전분, 소금, 후추를 넣어 감자가 서로 붙게 버무립니다.</li>
+                                        <li>손으로 납작하고 둥근 타원 모양으로 꾹꾹 뭉쳐 4개 정도 빚습니다.</li>
+                                        <li>기름을 넉넉히 두른 팬에 올려 중불에서 앞뒤로 황금빛이 날 때까지 바삭하게 굽습니다.</li>
+                                    </ol>
+                                </div>
+                            </div>
+
+                            <details class="tip-box">
+                                <summary>맛있게 만드는 팁 펼쳐 보기</summary>
+                                <p>모양을 잡은 뒤 냉동실에 15분 정도 살짝 굳혔다가 구우면 팬에서 부서지지 않고 겉면이 훨씬 균일하게 바삭해집니다.</p>
+                            </details>
+
+                            <div class="dish-footer-link">
+                                <a href="recommend.html#scene-movie" class="btn btn--cream btn--small">어울리는 상황 보기: 영화 보는 밤 →</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 구역 2: 포슬포슬 (구운 감자, 감자수프) -->
+        <section id="texture-fluffy" class="texture-group">
+            <div class="container">
+                <div class="group-header">
+                    <span class="texture-tag texture-tag--fluffy">식감 02 · 포슬포슬</span>
+                    <h2>따뜻하고 포근한 감자 요리</h2>
+                    <p>모락모락 김이 올라오는 순간부터 마음이 놓이는 두 가지 요리입니다.</p>
+                </div>
+
+                <div class="dish-stack">
+                    <!-- 3. 구운 감자 -->
+                    <article id="dish-baked" class="dish-entry">
+                        <div class="dish-visual">
+                            <div class="illust-frame">
+                                <!-- 따뜻한 감자 위로 천천히 올라가는 김 -->
+                                <div class="steam-group" aria-hidden="true">
+                                    <span class="steam"></span>
+                                    <span class="steam"></span>
+                                    <span class="steam"></span>
+                                </div>
+                                <img src="img/dish-baked.jpg" alt="반으로 갈라 버터와 파슬리를 올린 포슬포슬한 구운 감자 일러스트">
+                            </div>
+                        </div>
+
+                        <div class="dish-body">
+                            <div class="dish-title-row">
+                                <h3>3. 구운 감자</h3>
+                            </div>
+                            <p class="dish-oneliner">껍질째 노릇하게 구워 반으로 가른 뒤 버터를 올려 포슬포슬하게 떠먹는 요리입니다.</p>
+
+                            <div class="dish-meta">
+                                <span class="meta-chip">식감: 포슬포슬 · 담백함</span>
+                                <span class="meta-chip">조리 시간: 약 40분</span>
+                                <span class="meta-chip meta-chip--green">난이도: 쉬움</span>
+                            </div>
+
+                            <div class="dish-details-grid">
+                                <div class="ingredient-box">
+                                    <h4>주요 재료 (2인분 기준)</h4>
+                                    <ul>
+                                        <li>큼직한 감자 2개</li>
+                                        <li>올리브유 1큰술</li>
+                                        <li>버터 2조각 (약 20g)</li>
+                                        <li>소금, 후추, 다진 파슬리 약간</li>
+                                    </ul>
+                                </div>
+                                <div class="steps-box">
+                                    <h4>조리 순서</h4>
+                                    <ol>
+                                        <li>감자를 껍질째 깨끗이 문질러 씻은 뒤 물기를 완전히 닦아 포크로 겉면을 몇 군데 찌릅니다.</li>
+                                        <li>겉면에 올리브유와 소금을 골고루 바릅니다.</li>
+                                        <li>190도로 예열한 오븐이나 에어프라이어에서 약 35분간 젓가락이 부드럽게 들어갈 때까지 굽습니다.</li>
+                                        <li>뜨거울 때 가운데를 반으로 갈라 포크로 속을 살짝 긁고 버터와 파슬리를 올려 완성합니다.</li>
+                                    </ol>
+                                </div>
+                            </div>
+
+                            <details class="tip-box">
+                                <summary>맛있게 만드는 팁 펼쳐 보기</summary>
+                                <p>굽기 전에 포크로 구멍을 내 두면 속까지 수증기가 빠져나가 껍질은 고소하고 안쪽은 훨씬 포슬포슬하게 익습니다.</p>
+                            </details>
+
+                            <div class="dish-footer-link">
+                                <a href="recommend.html#scene-hearty" class="btn btn--cream btn--small">어울리는 상황 보기: 든든한 한 끼 →</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 4. 감자수프 -->
+                    <article id="dish-soup" class="dish-entry dish-entry--alt">
+                        <div class="dish-visual">
+                            <div class="illust-frame">
+                                <!-- 따뜻한 수프 위로 올라가는 김 -->
+                                <div class="steam-group" aria-hidden="true">
+                                    <span class="steam"></span>
+                                    <span class="steam"></span>
+                                    <span class="steam"></span>
+                                </div>
+                                <img src="img/dish-soup.jpg" alt="크루통과 파슬리가 올라간 따뜻한 크림 감자수프 일러스트">
+                            </div>
+                        </div>
+
+                        <div class="dish-body">
+                            <div class="dish-title-row">
+                                <h3>4. 감자수프</h3>
+                            </div>
+                            <p class="dish-oneliner">볶은 양파와 포슬하게 익힌 감자를 우유와 함께 끓여 낸 부드럽고 고소한 수프입니다.</p>
+
+                            <div class="dish-meta">
+                                <span class="meta-chip">식감: 포슬포슬 · 크리미</span>
+                                <span class="meta-chip">조리 시간: 약 25분</span>
+                                <span class="meta-chip meta-chip--green">난이도: 쉬움</span>
+                            </div>
+
+                            <div class="dish-details-grid">
+                                <div class="ingredient-box">
+                                    <h4>주요 재료 (2인분 기준)</h4>
+                                    <ul>
+                                        <li>감자 2개, 양파 1/2개</li>
+                                        <li>버터 1큰술</li>
+                                        <li>물 1컵(200ml), 우유 1컵(200ml)</li>
+                                        <li>소금, 후추, 식빵 크루통 약간</li>
+                                    </ul>
+                                </div>
+                                <div class="steps-box">
+                                    <h4>조리 순서</h4>
+                                    <ol>
+                                        <li>감자와 양파를 얇게 썰어 버터를 녹인 냄비에 넣고 약불에서 투명해질 때까지 볶습니다.</li>
+                                        <li>물을 붓고 뚜껑을 덮어 감자가 푹 무를 때까지 약 10분간 끓입니다.</li>
+                                        <li>감자를 주걱이나 믹서로 곱게 으깬 뒤 우유를 조금씩 부어 약불에서 저어 가며 끓입니다.</li>
+                                        <li>소금과 후추로 간을 맞추고 그릇에 담아 크루통과 파슬리를 올려 마무리합니다.</li>
+                                    </ol>
+                                </div>
+                            </div>
+
+                            <details class="tip-box">
+                                <summary>맛있게 만드는 팁 펼쳐 보기</summary>
+                                <p>우유를 넣은 뒤에는 센 불로 끓이면 바닥이 눌어붙기 쉽습니다. 약불에서 천천히 저어 주면 감자 특유의 은은한 단맛이 살아납니다.</p>
+                            </details>
+
+                            <div class="dish-footer-link">
+                                <a href="recommend.html#scene-comfort" class="btn btn--cream btn--small">어울리는 상황 보기: 따뜻한 위로가 필요한 날 →</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 구역 3: 쫀득쫀득 (감자옹심이, 감자뇨키) -->
+        <section id="texture-chewy" class="texture-group">
+            <div class="container">
+                <div class="group-header">
+                    <span class="texture-tag texture-tag--chewy">식감 03 · 쫀득쫀득</span>
+                    <h2>씹을수록 찰진 감자 반죽 요리</h2>
+                    <p>감자 전분의 쫀득한 탄력을 제대로 느낄 수 있는 두 가지 요리입니다.</p>
+                </div>
+
+                <div class="dish-stack">
+                    <!-- 5. 감자옹심이 -->
+                    <article id="dish-ongsimi" class="dish-entry">
+                        <div class="dish-visual">
+                            <div class="illust-frame">
+                                <div class="steam-group" aria-hidden="true">
+                                    <span class="steam"></span>
+                                    <span class="steam"></span>
+                                    <span class="steam"></span>
+                                </div>
+                                <img src="img/dish-ongsimi.jpg" alt="애호박과 김가루가 올라간 따뜻한 감자옹심이 국물 일러스트">
+                            </div>
+                        </div>
+
+                        <div class="dish-body">
+                            <div class="dish-title-row">
+                                <h3>5. 감자옹심이</h3>
+                            </div>
+                            <p class="dish-oneliner">간 감자를 동그랗게 빚어 구수한 멸치 육수에 끓여 먹는 강원도 대표 향토 음식입니다.</p>
+
+                            <div class="dish-meta">
+                                <span class="meta-chip">식감: 쫀득쫀득 · 탱글함</span>
+                                <span class="meta-chip">조리 시간: 약 35분</span>
+                                <span class="meta-chip meta-chip--green">난이도: 보통</span>
+                            </div>
+
+                            <div class="dish-details-grid">
+                                <div class="ingredient-box">
+                                    <h4>주요 재료 (2인분 기준)</h4>
+                                    <ul>
+                                        <li>감자 4개</li>
+                                        <li>애호박 1/3개, 대파 약간</li>
+                                        <li>멸치 다시마 육수 4컵(800ml)</li>
+                                        <li>국간장 1큰술, 다진 마늘 1/2큰술, 김가루</li>
+                                    </ul>
+                                </div>
+                                <div class="steps-box">
+                                    <h4>조리 순서</h4>
+                                    <ol>
+                                        <li>감자를 곱게 갈아 면보에 꼭 짜고, 받아 둔 감자 물에서 가라앉은 전분을 꺼내 감자 건더기와 반죽합니다.</li>
+                                        <li>반죽을 한 입 크기의 동그란 새알심 모양으로 빚습니다.</li>
+                                        <li>끓는 멸치 육수에 국간장과 다진 마늘을 풀고 빚은 옹심이와 반달 썬 애호박을 넣습니다.</li>
+                                        <li>옹심이가 동동 떠오르고 속이 투명해질 때까지 5분 정도 더 끓인 뒤 김가루와 대파를 올립니다.</li>
+                                    </ol>
+                                </div>
+                            </div>
+
+                            <details class="tip-box">
+                                <summary>맛있게 만드는 팁 펼쳐 보기</summary>
+                                <p>감자 건더기의 물기를 너무 세게 짜면 옹심이가 단단해집니다. 촉촉함이 약간 남을 정도로 짜고 가라앉은 전분을 꼭 넣어 줘야 쫀득합니다.</p>
+                            </details>
+
+                            <div class="dish-footer-link">
+                                <a href="recommend.html#scene-comfort" class="btn btn--cream btn--small">어울리는 상황 보기: 따뜻한 위로가 필요한 날 →</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 6. 감자뇨키 -->
+                    <article id="dish-gnocchi" class="dish-entry dish-entry--alt">
+                        <div class="dish-visual">
+                            <div class="illust-frame">
+                                <div class="steam-group" aria-hidden="true">
+                                    <span class="steam"></span>
+                                    <span class="steam"></span>
+                                    <span class="steam"></span>
+                                </div>
+                                <img src="img/dish-gnocchi.jpg" alt="버터 소스와 세이지 잎을 곁들인 도톰한 감자뇨키 일러스트">
+                            </div>
+                        </div>
+
+                        <div class="dish-body">
+                            <div class="dish-title-row">
+                                <h3>6. 감자뇨키</h3>
+                            </div>
+                            <p class="dish-oneliner">으깬 감자와 밀가루로 빚어 버터 소스에 노릇하게 굴려 먹는 이탈리아식 감자 파스타입니다.</p>
+
+                            <div class="dish-meta">
+                                <span class="meta-chip">식감: 쫀득쫀득 · 폭신함</span>
+                                <span class="meta-chip">조리 시간: 약 40분</span>
+                                <span class="meta-chip meta-chip--green">난이도: 보통</span>
+                            </div>
+
+                            <div class="dish-details-grid">
+                                <div class="ingredient-box">
+                                    <h4>주요 재료 (2인분 기준)</h4>
+                                    <ul>
+                                        <li>감자 3개, 밀가루(중력분) 100g</li>
+                                        <li>달걀노른자 1개, 소금 1/2작은술</li>
+                                        <li>버터 2큰술, 파르메산 치즈 2큰술</li>
+                                        <li>허브 잎(세이지 또는 파슬리) 약간</li>
+                                    </ul>
+                                </div>
+                                <div class="steps-box">
+                                    <h4>조리 순서</h4>
+                                    <ol>
+                                        <li>삶아 으깬 감자가 한 김 식으면 밀가루, 달걀노른자, 소금을 넣고 가볍게 한 덩어리로 뭉칩니다.</li>
+                                        <li>반죽을 길게 굴려 2cm 크기로 자른 뒤 포크 등으로 가볍게 눌러 홈을 냅니다.</li>
+                                        <li>끓는 소금물에 뇨키를 넣고 물 위로 떠오르면 1분 뒤 건져 냅니다.</li>
+                                        <li>버터를 녹인 팬에 삶은 뇨키를 노릇하게 굽고 치즈와 허브를 뿌려 버무립니다.</li>
+                                    </ol>
+                                </div>
+                            </div>
+
+                            <details class="tip-box">
+                                <summary>맛있게 만드는 팁 펼쳐 보기</summary>
+                                <p>반죽을 오래 치대면 질겨질 수 있으니 재료가 뭉칠 정도만 가볍게 섞으세요. 표면에 낸 포크 홈 덕분에 버터 소스가 쏙쏙 배어듭니다.</p>
+                            </details>
+
+                            <div class="dish-footer-link">
+                                <a href="recommend.html#scene-weekend" class="btn btn--cream btn--small">어울리는 상황 보기: 여유로운 주말 →</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 구역 4: 사르르 부드러운 (매시드 포테이토, 감자샐러드) -->
+        <section id="texture-soft" class="texture-group">
+            <div class="container">
+                <div class="group-header">
+                    <span class="texture-tag texture-tag--soft">식감 04 · 사르르 부드러운</span>
+                    <h2>입안에서 녹아드는 감자 요리</h2>
+                    <p>부드러운 식감으로 다른 음식 곁들임이나 간단한 식사로 사랑받는 두 가지 요리입니다.</p>
+                </div>
+
+                <div class="dish-stack">
+                    <!-- 7. 매시드 포테이토 -->
+                    <article id="dish-mashed" class="dish-entry">
+                        <div class="dish-visual">
+                            <div class="illust-frame">
+                                <img src="img/dish-mashed.jpg" alt="녹은 버터와 후추가 올라간 부드러운 매시드 포테이토 일러스트">
+                            </div>
+                        </div>
+
+                        <div class="dish-body">
+                            <div class="dish-title-row">
+                                <h3>7. 매시드 포테이토</h3>
+                            </div>
+                            <p class="dish-oneliner">따뜻하게 삶은 감자에 버터와 우유를 섞어 구름처럼 부드럽게 만든 으깬 감자입니다.</p>
+
+                            <div class="dish-meta">
+                                <span class="meta-chip">식감: 사르르 부드러운</span>
+                                <span class="meta-chip">조리 시간: 약 25분</span>
+                                <span class="meta-chip meta-chip--green">난이도: 쉬움</span>
+                            </div>
+
+                            <div class="dish-details-grid">
+                                <div class="ingredient-box">
+                                    <h4>주요 재료 (2인분 기준)</h4>
+                                    <ul>
+                                        <li>감자 3개</li>
+                                        <li>버터 2큰술</li>
+                                        <li>따뜻한 우유 4~5큰술</li>
+                                        <li>소금 1/2작은술, 후추 약간</li>
+                                    </ul>
+                                </div>
+                                <div class="steps-box">
+                                    <h4>조리 순서</h4>
+                                    <ol>
+                                        <li>껍질을 벗겨 큼직하게 썬 감자를 찬물과 소금 약간을 넣고 약 15분간 푹 삶습니다.</li>
+                                        <li>물을 따라 버리고 냄비에 남은 수분을 약불에서 30초만 날려 감자를 보송하게 만듭니다.</li>
+                                        <li>감자가 뜨거울 때 버터를 넣고 포크나 매셔로 덩어리 없이 곱게 으깹니다.</li>
+                                        <li>따뜻하게 데운 우유를 조금씩 섞어 원하는 농도를 맞추고 소금·후추로 간합니다.</li>
+                                    </ol>
+                                </div>
+                            </div>
+
+                            <details class="tip-box">
+                                <summary>맛있게 만드는 팁 펼쳐 보기</summary>
+                                <p>믹서기로 갈면 전분이 엉겨 떡처럼 끈적해집니다. 포크나 매셔로 직접 으깨고 따뜻한 우유를 넣어야 사르르 부드러운 질감이 납니다.</p>
+                            </details>
+
+                            <div class="dish-footer-link">
+                                <a href="recommend.html#scene-hearty" class="btn btn--cream btn--small">어울리는 상황 보기: 든든한 한 끼 →</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 8. 감자샐러드 -->
+                    <article id="dish-salad" class="dish-entry dish-entry--alt">
+                        <div class="dish-visual">
+                            <div class="illust-frame">
+                                <img src="img/dish-salad.jpg" alt="오이, 당근, 삶은 달걀이 어우러진 감자샐러드 일러스트">
+                            </div>
+                        </div>
+
+                        <div class="dish-body">
+                            <div class="dish-title-row">
+                                <h3>8. 감자샐러드</h3>
+                            </div>
+                            <p class="dish-oneliner">부드러운 삶은 감자에 아삭한 오이와 고소한 달걀을 더해 빵과도 잘 어울리는 샐러드입니다.</p>
+
+                            <div class="dish-meta">
+                                <span class="meta-chip">식감: 사르르 부드러운 · 아삭함</span>
+                                <span class="meta-chip">조리 시간: 약 25분</span>
+                                <span class="meta-chip meta-chip--green">난이도: 쉬움</span>
+                            </div>
+
+                            <div class="dish-details-grid">
+                                <div class="ingredient-box">
+                                    <h4>주요 재료 (2~3인분 기준)</h4>
+                                    <ul>
+                                        <li>감자 3개, 삶은 달걀 2개</li>
+                                        <li>오이 1/3개, 당근 1/4개</li>
+                                        <li>마요네즈 4큰술, 설탕 1작은술</li>
+                                        <li>소금, 후추 약간</li>
+                                    </ul>
+                                </div>
+                                <div class="steps-box">
+                                    <h4>조리 순서</h4>
+                                    <ol>
+                                        <li>감자는 껍질을 벗겨 15분 정도 삶아 뜨거울 때 굵직하게 으깬 뒤 한 김 식힙니다.</li>
+                                        <li>얇게 썬 오이는 소금에 살짝 절여 물기를 꼭 짜고, 잘게 썬 당근은 끓는 물에 1분 데칩니다.</li>
+                                        <li>삶은 달걀을 작게 다져 식힌 감자, 오이, 당근과 함께 큰 볼에 담습니다.</li>
+                                        <li>마요네즈, 설탕, 소금, 후추를 넣어 부드럽게 버무려 완성합니다.</li>
+                                    </ol>
+                                </div>
+                            </div>
+
+                            <details class="tip-box">
+                                <summary>맛있게 만드는 팁 펼쳐 보기</summary>
+                                <p>감자가 너무 뜨거울 때 마요네즈를 넣으면 기름이 분리되기 쉽습니다. 감자를 한 김 식힌 뒤 버무리면 전날 만들어 두어도 촉촉하고 고소합니다.</p>
+                            </details>
+
+                            <div class="dish-footer-link">
+                                <a href="recommend.html#scene-morning" class="btn btn--cream btn--small">어울리는 상황 보기: 바쁜 아침 →</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- [한눈에 비교] 8가지 요리 비교표 -->
+        <section id="compare-table" class="compare-section">
+            <div class="container">
+                <div class="section-head">
+                    <span class="section-kicker">한눈에 비교</span>
+                    <h2 class="section-title">여덟 가지 감자 요리 비교표</h2>
+                    <p class="section-desc">식감과 대략적인 조리 시간, 난이도, 어울리는 상황을 한 표로 비교해 보세요.</p>
+                </div>
+
+                <!-- 좁은 화면에서도 페이지가 옆으로 넘치지 않도록 표만 스크롤 처리 -->
+                <div class="table-scroll">
+                    <table class="compare-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">요리 이름</th>
+                                <th scope="col">식감</th>
+                                <th scope="col">조리 시간(약)</th>
+                                <th scope="col">난이도</th>
+                                <th scope="col">어울리는 상황</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><a href="#dish-gamjajeon" class="table-link">감자전</a></td>
+                                <td>바삭바삭</td>
+                                <td>약 25분</td>
+                                <td>쉬움</td>
+                                <td><a href="recommend.html#scene-rainy" class="table-link">비 오는 날</a></td>
+                            </tr>
+                            <tr>
+                                <td><a href="#dish-hashbrown" class="table-link">해시브라운</a></td>
+                                <td>바삭바삭</td>
+                                <td>약 30분</td>
+                                <td>보통</td>
+                                <td><a href="recommend.html#scene-movie" class="table-link">영화 보는 밤</a></td>
+                            </tr>
+                            <tr>
+                                <td><a href="#dish-baked" class="table-link">구운 감자</a></td>
+                                <td>포슬포슬</td>
+                                <td>약 40분</td>
+                                <td>쉬움</td>
+                                <td><a href="recommend.html#scene-hearty" class="table-link">든든한 한 끼</a></td>
+                            </tr>
+                            <tr>
+                                <td><a href="#dish-soup" class="table-link">감자수프</a></td>
+                                <td>포슬포슬</td>
+                                <td>약 25분</td>
+                                <td>쉬움</td>
+                                <td><a href="recommend.html#scene-comfort" class="table-link">따뜻한 위로가 필요한 날</a></td>
+                            </tr>
+                            <tr>
+                                <td><a href="#dish-ongsimi" class="table-link">감자옹심이</a></td>
+                                <td>쫀득쫀득</td>
+                                <td>약 35분</td>
+                                <td>보통</td>
+                                <td><a href="recommend.html#scene-comfort" class="table-link">따뜻한 위로가 필요한 날</a></td>
+                            </tr>
+                            <tr>
+                                <td><a href="#dish-gnocchi" class="table-link">감자뇨키</a></td>
+                                <td>쫀득쫀득</td>
+                                <td>약 40분</td>
+                                <td>보통</td>
+                                <td><a href="recommend.html#scene-weekend" class="table-link">여유로운 주말</a></td>
+                            </tr>
+                            <tr>
+                                <td><a href="#dish-mashed" class="table-link">매시드 포테이토</a></td>
+                                <td>사르르 부드러운</td>
+                                <td>약 25분</td>
+                                <td>쉬움</td>
+                                <td><a href="recommend.html#scene-hearty" class="table-link">든든한 한 끼</a></td>
+                            </tr>
+                            <tr>
+                                <td><a href="#dish-salad" class="table-link">감자샐러드</a></td>
+                                <td>사르르 부드러운</td>
+                                <td>약 25분</td>
+                                <td>쉬움</td>
+                                <td><a href="recommend.html#scene-morning" class="table-link">바쁜 아침</a></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="table-hint">* 조리 시간은 2인분 기준 대략적인 시간이며, 손질 속도와 화력에 따라 달라질 수 있습니다.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- 공통 푸터 -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div>
+                <p class="footer-brand">포근포근 감자도감</p>
+                <p class="footer-copy">좋아하는 음식 감자를 소개하는 HTML · CSS 웹퍼블리싱 과제 사이트</p>
+            </div>
+            <ul class="footer-nav" aria-label="하단 페이지 이동">
+                <li><a href="index.html">처음</a></li>
+                <li><a href="cookbook.html">요리 도감</a></li>
+                <li><a href="recommend.html">상황별 추천</a></li>
+            </ul>
+        </div>
+    </footer>
+</body>
+</html>

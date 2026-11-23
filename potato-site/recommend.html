@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>포근포근 감자도감 — 상황별 추천</title>
+    <!-- 둥근 제목용 Jua, 부드러운 본문용 Gowun Dodum 정식 웹폰트 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet">
+    <!-- 세 페이지가 함께 사용하는 유일한 CSS 파일 -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">본문으로 바로 가기</a>
+
+    <!-- 공통 상단 메뉴 -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="index.html" class="brand-link">
+                <span class="mini-pogeuni" aria-hidden="true"></span>
+                <span class="site-title">포근포근 <span>감자도감</span></span>
+            </a>
+            <nav class="main-nav" aria-label="주 메뉴">
+                <ul class="nav-list">
+                    <li><a href="index.html" class="nav-link">처음</a></li>
+                    <li><a href="cookbook.html" class="nav-link">요리 도감</a></li>
+                    <li><a href="recommend.html" class="nav-link is-current" aria-current="page">상황별 추천</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 상단 영역: 안내 깃발을 든 포근이 -->
+    <section class="sub-hero">
+        <div class="container sub-hero-inner">
+            <div>
+                <span class="section-kicker">오늘 날씨와 기분에 맞춰 고르기</span>
+                <h1>지금 내 기분에 딱 맞는 감자</h1>
+                <p>
+                    바삭한 소리가 그리운 날부터 따뜻한 위로가 필요한 저녁까지,
+                    지금 순간에 가장 잘 어울리는 감자 요리와 곁들임 조합을 추천합니다.
+                </p>
+            </div>
+
+            <!-- 안내 깃발을 든 포근이 -->
+            <div class="mascot-stage">
+                <div class="pogeuni pogeuni--flag" aria-label="안내 깃발을 든 감자 마스코트 포근이">
+                    <span class="pogeuni-shadow" aria-hidden="true"></span>
+                    <div class="pogeuni-body">
+                        <span class="pogeuni-sprout" aria-hidden="true">
+                            <span class="sprout-leaf sprout-leaf--left"></span>
+                            <span class="sprout-leaf sprout-leaf--right"></span>
+                        </span>
+                        <span class="pogeuni-flag" aria-hidden="true"></span>
+                        <span class="pogeuni-spot pogeuni-spot--1" aria-hidden="true"></span>
+                        <span class="pogeuni-spot pogeuni-spot--2" aria-hidden="true"></span>
+                        <span class="pogeuni-eye pogeuni-eye--left" aria-hidden="true"></span>
+                        <span class="pogeuni-eye pogeuni-eye--right" aria-hidden="true"></span>
+                        <span class="pogeuni-cheek pogeuni-cheek--left" aria-hidden="true"></span>
+                        <span class="pogeuni-cheek pogeuni-cheek--right" aria-hidden="true"></span>
+                        <span class="pogeuni-mouth" aria-hidden="true"></span>
+                        <span class="pogeuni-arm pogeuni-arm--left" aria-hidden="true"></span>
+                        <span class="pogeuni-arm pogeuni-arm--right" aria-hidden="true"></span>
+                        <span class="pogeuni-leg pogeuni-leg--left" aria-hidden="true"></span>
+                        <span class="pogeuni-leg pogeuni-leg--right" aria-hidden="true"></span>
+                    </div>
+                </div>
+                <div class="speech-bubble">
+                    <strong>깃발을 따라와! 추천 안내자 포근이야.</strong><br>
+                    먼저 아래에서 지금 끌리는 기분을 하나 눌러 봐. 딱 맞는 감자 요리를 골라 줄게!
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main id="main-content">
+        <!-- [내 기분으로 골라보기] 라디오 버튼 + CSS :checked 선택자 -->
+        <section class="section-space--tight">
+            <div class="container">
+                <div class="mood-picker-box">
+                    <div class="section-head">
+                        <span class="section-kicker">내 기분으로 골라보기</span>
+                        <h2 class="section-title">지금 제일 끌리는 느낌을 선택해 보세요</h2>
+                        <p class="section-desc">세 가지 선택지 중 하나를 누르거나 키보드 방향키로 고르면 추천 결과가 바뀝니다.</p>
+                    </div>
+
+                    <div class="mood-selector">
+                        <!-- 첫 번째 항목 기본 선택 (checked) -->
+                        <input type="radio" name="potato-mood" id="mood-crispy" class="mood-radio" checked>
+                        <input type="radio" name="potato-mood" id="mood-warm" class="mood-radio">
+                        <input type="radio" name="potato-mood" id="mood-hearty" class="mood-radio">
+
+                        <div class="mood-tabs">
+                            <label for="mood-crispy" class="mood-label">바삭한 게 좋아</label>
+                            <label for="mood-warm" class="mood-label">따뜻한 게 좋아</label>
+                            <label for="mood-hearty" class="mood-label">든든한 게 좋아</label>
+                        </div>
+
+                        <div class="mood-panels">
+                            <!-- 선택 1: 바삭한 게 좋아 -->
+                            <div class="mood-panel mood-panel--crispy">
+                                <div class="illust-frame">
+                                    <img src="img/dish-gamjajeon.jpg" alt="노릇하고 바삭한 감자전 일러스트">
+                                </div>
+                                <div class="mood-panel-text">
+                                    <h3>바삭바삭 기분 전환! 감자전 &amp; 해시브라운</h3>
+                                    <p>
+                                        기름에 노릇하게 구워 낸 바삭한 소리는 지루한 하루에 경쾌한 활력을 줍니다.
+                                        고소한 전이 당긴다면 감자전을, 한 손에 들고 가볍게 즐기고 싶다면 해시브라운을 골라 보세요.
+                                    </p>
+                                    <div class="mood-links">
+                                        <a href="cookbook.html#dish-gamjajeon" class="btn btn--butter btn--small">감자전 레시피 보기</a>
+                                        <a href="cookbook.html#dish-hashbrown" class="btn btn--cream btn--small">해시브라운 레시피 보기</a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 선택 2: 따뜻한 게 좋아 -->
+                            <div class="mood-panel mood-panel--warm">
+                                <div class="illust-frame">
+                                    <div class="steam-group" aria-hidden="true">
+                                        <span class="steam"></span>
+                                        <span class="steam"></span>
+                                        <span class="steam"></span>
+                                    </div>
+                                    <img src="img/dish-soup.jpg" alt="따뜻한 김이 오르는 감자수프 일러스트">
+                                </div>
+                                <div class="mood-panel-text">
+                                    <h3>속까지 포근하게! 감자수프 &amp; 감자옹심이</h3>
+                                    <p>
+                                        몸이 으슬으슬하거나 마음이 지친 날에는 숟가락으로 떠먹는 따뜻한 감자 요리가 최고입니다.
+                                        부드럽고 크리미한 감자수프나 구수한 국물의 감자옹심이로 하루를 다독여 보세요.
+                                    </p>
+                                    <div class="mood-links">
+                                        <a href="cookbook.html#dish-soup" class="btn btn--butter btn--small">감자수프 레시피 보기</a>
+                                        <a href="cookbook.html#dish-ongsimi" class="btn btn--cream btn--small">감자옹심이 레시피 보기</a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 선택 3: 든든한 게 좋아 -->
+                            <div class="mood-panel mood-panel--hearty">
+                                <div class="illust-frame">
+                                    <div class="steam-group" aria-hidden="true">
+                                        <span class="steam"></span>
+                                        <span class="steam"></span>
+                                        <span class="steam"></span>
+                                    </div>
+                                    <img src="img/dish-baked.jpg" alt="버터가 녹아 있는 든든한 구운 감자 일러스트">
+                                </div>
+                                <div class="mood-panel-text">
+                                    <h3>배부르고 만족스럽게! 구운 감자 &amp; 감자뇨키</h3>
+                                    <p>
+                                        제대로 된 한 끼를 챙겨 먹고 싶다면 포만감이 오래가는 감자 요리를 추천합니다.
+                                        껍질째 구운 통감자나 쫀득하게 빚은 버터 감자뇨키는 메인 식사로도 손색이 없습니다.
+                                    </p>
+                                    <div class="mood-links">
+                                        <a href="cookbook.html#dish-baked" class="btn btn--butter btn--small">구운 감자 레시피 보기</a>
+                                        <a href="cookbook.html#dish-gnocchi" class="btn btn--cream btn--small">감자뇨키 레시피 보기</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 여섯 가지 상황별 추천 -->
+        <section class="section-space">
+            <div class="container">
+                <div class="section-head">
+                    <span class="section-kicker">여섯 가지 순간</span>
+                    <h2 class="section-title">상황별 감자 요리 추천</h2>
+                    <p class="section-desc">일상 속 여섯 가지 장면에 딱 어울리는 감자 요리와 곁들임 메뉴를 모았습니다.</p>
+                </div>
+
+                <div class="scene-grid">
+                    <!-- 1. 비 오는 날 -->
+                    <article id="scene-rainy" class="scene-card">
+                        <div class="scene-top">
+                            <div class="scene-visual">
+                                <span class="scene-badge"><span class="scene-dot scene-dot--rain" aria-hidden="true"></span>비 오는 날</span>
+                                <div class="illust-frame">
+                                    <img src="img/dish-gamjajeon.jpg" alt="비 오는 날 어울리는 바삭한 감자전 일러스트">
+                                </div>
+                            </div>
+                            <div class="scene-heading">
+                                <h3>비 오는 날</h3>
+                                <span class="scene-dish-name">추천 요리: 바삭한 감자전</span>
+                                <p class="scene-reason">
+                                    창밖으로 빗소리가 들릴 때 팬에서 지글지글 부쳐지는 감자전 소리는 기분까지 포근하게 만들어 줍니다.
+                                    겉은 바삭하고 속은 쫀득해 따끈할 때 초간장에 찍어 먹으면 비 오는 날의 습한 기운도 금세 잊힙니다.
+                                </p>
+                            </div>
+                        </div>
+                        <p class="scene-pairing">
+                            <strong>함께 먹으면 좋아요:</strong> 따뜻한 보리차나 구수한 옥수수수염차, 아삭한 양파 장아찌
+                        </p>
+                        <div class="scene-actions">
+                            <a href="cookbook.html#dish-gamjajeon" class="btn btn--green btn--small">도감에서 감자전 보기 →</a>
+                        </div>
+                    </article>
+
+                    <!-- 2. 바쁜 아침 -->
+                    <article id="scene-morning" class="scene-card scene-card--tinted">
+                        <div class="scene-top">
+                            <div class="scene-visual">
+                                <span class="scene-badge"><span class="scene-dot scene-dot--sun" aria-hidden="true"></span>바쁜 아침</span>
+                                <div class="illust-frame">
+                                    <img src="img/dish-salad.jpg" alt="바쁜 아침 식사로 좋은 감자샐러드 일러스트">
+                                </div>
+                            </div>
+                            <div class="scene-heading">
+                                <h3>바쁜 아침</h3>
+                                <span class="scene-dish-name">추천 요리: 미리 준비한 감자샐러드</span>
+                                <p class="scene-reason">
+                                    전날 밤에 감자샐러드를 만들어 냉장고에 넣어 두면 분주한 아침에 불을 켜지 않고도 든든하게 챙겨 먹을 수 있습니다.
+                                    부드러운 감자와 달걀이 속을 편안하게 채워 주고, 식빵 사이에 끼우면 간편한 샌드위치도 금방 완성됩니다.
+                                </p>
+                            </div>
+                        </div>
+                        <p class="scene-pairing">
+                            <strong>함께 먹으면 좋아요:</strong> 구운 식빵이나 모닝빵, 시원한 우유 또는 따뜻한 카페라테
+                        </p>
+                        <div class="scene-actions">
+                            <a href="cookbook.html#dish-salad" class="btn btn--green btn--small">도감에서 감자샐러드 보기 →</a>
+                        </div>
+                    </article>
+
+                    <!-- 3. 영화 보는 밤 -->
+                    <article id="scene-movie" class="scene-card scene-card--tinted">
+                        <div class="scene-top">
+                            <div class="scene-visual">
+                                <span class="scene-badge"><span class="scene-dot scene-dot--night" aria-hidden="true"></span>영화 보는 밤</span>
+                                <div class="illust-frame">
+                                    <img src="img/dish-hashbrown.jpg" alt="영화 보는 밤 간식으로 좋은 해시브라운 일러스트">
+                                </div>
+                            </div>
+                            <div class="scene-heading">
+                                <h3>영화 보는 밤</h3>
+                                <span class="scene-dish-name">추천 요리: 해시브라운</span>
+                                <p class="scene-reason">
+                                    조명을 낮추고 좋아하는 영화를 틀어 놓은 밤에는 손으로 집어 먹기 편한 바삭한 간식이 제격입니다.
+                                    한 입 베어 물 때마다 고소한 감자 향이 퍼져 팝콘 대신 색다른 홈시네마 분위기를 즐길 수 있습니다.
+                                </p>
+                            </div>
+                        </div>
+                        <p class="scene-pairing">
+                            <strong>함께 먹으면 좋아요:</strong> 상큼한 레몬 에이드나 탄산수, 토마토 케첩과 칠리소스
+                        </p>
+                        <div class="scene-actions">
+                            <a href="cookbook.html#dish-hashbrown" class="btn btn--green btn--small">도감에서 해시브라운 보기 →</a>
+                        </div>
+                    </article>
+
+                    <!-- 4. 따뜻한 위로가 필요한 날 -->
+                    <article id="scene-comfort" class="scene-card">
+                        <div class="scene-top">
+                            <div class="scene-visual">
+                                <span class="scene-badge"><span class="scene-dot scene-dot--warm" aria-hidden="true"></span>위로가 필요한 날</span>
+                                <div class="illust-frame">
+                                    <div class="steam-group" aria-hidden="true">
+                                        <span class="steam"></span>
+                                        <span class="steam"></span>
+                                        <span class="steam"></span>
+                                    </div>
+                                    <img src="img/dish-soup.jpg" alt="따뜻한 위로가 되는 감자수프 일러스트">
+                                </div>
+                            </div>
+                            <div class="scene-heading">
+                                <h3>따뜻한 위로가 필요한 날</h3>
+                                <span class="scene-dish-name">추천 요리: 감자수프</span>
+                                <p class="scene-reason">
+                                    유난히 피곤하거나 마음이 차분해지지 않는 날에는 자극적이지 않고 부드러운 한 그릇이 큰 위로가 됩니다.
+                                    따뜻한 감자수프를 천천히 떠먹다 보면 은은한 버터 향과 담백한 맛이 몸과 마음을 포근하게 녹여 줍니다.
+                                </p>
+                            </div>
+                        </div>
+                        <p class="scene-pairing">
+                            <strong>함께 먹으면 좋아요:</strong> 노릇하게 구운 바게트 한 조각, 따뜻한 카모마일 허브차
+                        </p>
+                        <div class="scene-actions">
+                            <a href="cookbook.html#dish-soup" class="btn btn--green btn--small">도감에서 감자수프 보기 →</a>
+                        </div>
+                    </article>
+
+                    <!-- 5. 여유로운 주말 -->
+                    <article id="scene-weekend" class="scene-card">
+                        <div class="scene-top">
+                            <div class="scene-visual">
+                                <span class="scene-badge"><span class="scene-dot scene-dot--leaf" aria-hidden="true"></span>여유로운 주말</span>
+                                <div class="illust-frame">
+                                    <div class="steam-group" aria-hidden="true">
+                                        <span class="steam"></span>
+                                        <span class="steam"></span>
+                                        <span class="steam"></span>
+                                    </div>
+                                    <img src="img/dish-gnocchi.jpg" alt="여유로운 주말 브런치로 좋은 감자뇨키 일러스트">
+                                </div>
+                            </div>
+                            <div class="scene-heading">
+                                <h3>여유로운 주말</h3>
+                                <span class="scene-dish-name">추천 요리: 감자뇨키</span>
+                                <p class="scene-reason">
+                                    시간에 쫓기지 않는 주말 오후에는 감자를 으깨고 하나씩 빚어 보는 과정 자체가 즐거운 휴식이 됩니다.
+                                    정성껏 만든 쫀득한 감자뇨키를 버터 소스에 굴려 접시에 담으면 집에서도 근사한 브런치 식탁이 완성됩니다.
+                                </p>
+                            </div>
+                        </div>
+                        <p class="scene-pairing">
+                            <strong>함께 먹으면 좋아요:</strong> 싱그러운 루꼴라 샐러드, 상큼한 오렌지 주스 또는 자몽 에이드
+                        </p>
+                        <div class="scene-actions">
+                            <a href="cookbook.html#dish-gnocchi" class="btn btn--green btn--small">도감에서 감자뇨키 보기 →</a>
+                        </div>
+                    </article>
+
+                    <!-- 6. 든든한 한 끼 -->
+                    <article id="scene-hearty" class="scene-card scene-card--tinted">
+                        <div class="scene-top">
+                            <div class="scene-visual">
+                                <span class="scene-badge"><span class="scene-dot scene-dot--hearty" aria-hidden="true"></span>든든한 한 끼</span>
+                                <div class="illust-frame">
+                                    <div class="steam-group" aria-hidden="true">
+                                        <span class="steam"></span>
+                                        <span class="steam"></span>
+                                        <span class="steam"></span>
+                                    </div>
+                                    <img src="img/dish-baked.jpg" alt="버터가 녹아드는 든든한 구운 감자 일러스트">
+                                </div>
+                            </div>
+                            <div class="scene-heading">
+                                <h3>든든한 한 끼</h3>
+                                <span class="scene-dish-name">추천 요리: 구운 감자</span>
+                                <p class="scene-reason">
+                                    큰 감자를 껍질째 노릇하게 구워 내면 재료 손질은 간단하지만 한 알만으로도 포만감이 아주 높습니다.
+                                    포슬포슬한 속살에 버터와 치즈, 허브를 얹어 먹으면 밥 대신 챙겨 먹는 든든하고 건강한 한 끼 식사가 됩니다.
+                                </p>
+                            </div>
+                        </div>
+                        <p class="scene-pairing">
+                            <strong>함께 먹으면 좋아요:</strong> 구운 닭가슴살이나 소시지, 신선한 방울토마토 샐러드
+                        </p>
+                        <div class="scene-actions">
+                            <a href="cookbook.html#dish-baked" class="btn btn--green btn--small">도감에서 구운 감자 보기 →</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 공통 푸터 -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div>
+                <p class="footer-brand">포근포근 감자도감</p>
+                <p class="footer-copy">좋아하는 음식 감자를 소개하는 HTML · CSS 웹퍼블리싱 과제 사이트</p>
+            </div>
+            <ul class="footer-nav" aria-label="하단 페이지 이동">
+                <li><a href="index.html">처음</a></li>
+                <li><a href="cookbook.html">요리 도감</a></li>
+                <li><a href="recommend.html">상황별 추천</a></li>
+            </ul>
+        </div>
+    </footer>
+</body>
+</html>

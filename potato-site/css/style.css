@@ -1,0 +1,2036 @@
+@charset "UTF-8";
+
+/* =========================================================
+   포근포근 감자도감 — 공통 스타일시트 (css/style.css)
+   - 사용 폰트: Jua (제목/로고), Gowun Dodum (본문/메뉴)
+   - 주요 색상: 크림(#fdf7eb), 감자 갈색(#c89666),
+                버터 노랑(#fae08c), 연한 초록(#d5e6c3),
+                진한 갈색 글자(#4a3220)
+   ========================================================= */
+
+/* 1. 기본 초기화 및 타이포그래피 */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth; /* 페이지 내부 앵커 이동을 부드럽게 처리 */
+}
+
+body {
+    font-family: "Gowun Dodum", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    font-size: 17px;
+    line-height: 1.8;
+    color: #4a3220;
+    background-color: #fdf7eb;
+    /* 은은한 그림책 종이 질감 점 패턴 */
+    background-image: radial-gradient(rgba(181, 131, 82, 0.08) 1px, transparent 1px);
+    background-size: 22px 22px;
+    word-break: keep-all;
+    overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+h4,
+.site-title,
+.font-title {
+    font-family: "Jua", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    color: #432b1a;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* 키보드 탐색 시 포커스 위치가 뚜렷하게 보이도록 설정 */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+.mood-label:focus-visible {
+    outline: 3px solid #6f9453;
+    outline-offset: 3px;
+    border-radius: 10px;
+}
+
+/* 앵커로 이동했을 때 상단 고정 메뉴에 제목이 가려지지 않도록 여백 확보 */
+[id] {
+    scroll-margin-top: 96px;
+}
+
+/* 화면 본문으로 바로 가기(접근성 보조) */
+.skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 8px;
+    background-color: #4a3220;
+    color: #fffdf8;
+    padding: 10px 16px;
+    border-radius: 12px;
+    z-index: 200;
+}
+
+.skip-link:focus {
+    left: 12px;
+}
+
+/* 공통 가운데 정렬 컨테이너 */
+.container {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* =========================================================
+   2. 공통 상단 헤더 & 내비게이션 (sticky 고정)
+   ========================================================= */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: rgba(255, 252, 245, 0.96);
+    border-bottom: 2px solid #dfc8a9;
+    box-shadow: 0 4px 12px rgba(91, 63, 41, 0.08);
+}
+
+.header-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    padding: 14px 0;
+}
+
+/* 로고 + 미니 포근이 */
+.brand-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 6px;
+    border-radius: 14px;
+}
+
+.site-title {
+    font-size: 25px;
+    color: #4a3220;
+    line-height: 1.2;
+}
+
+.site-title span {
+    color: #6f9453;
+}
+
+/* 로고 속 미니 포근이 (CSS로 구현) */
+.mini-pogeuni {
+    position: relative;
+    display: inline-block;
+    width: 36px;
+    height: 30px;
+    background-color: #d9a773;
+    border: 2px solid #5b3f29;
+    border-radius: 52% 48% 54% 46% / 58% 52% 48% 42%;
+    box-shadow: inset -3px -3px 0 rgba(139, 92, 46, 0.22);
+    flex-shrink: 0;
+}
+
+.mini-pogeuni::before {
+    content: "";
+    position: absolute;
+    top: -9px;
+    left: 14px;
+    width: 10px;
+    height: 8px;
+    background-color: #82ab5e;
+    border: 2px solid #4c6b34;
+    border-radius: 80% 0 80% 0;
+    transform: rotate(-18deg);
+}
+
+.mini-pogeuni::after {
+    content: "";
+    position: absolute;
+    top: 11px;
+    left: 8px;
+    width: 4px;
+    height: 4px;
+    background-color: #4a3220;
+    border-radius: 50%;
+    box-shadow: 12px 0 0 #4a3220, -2px 4px 0 1px #f4a7a7, 14px 4px 0 1px #f4a7a7;
+}
+
+/* 상단 메뉴 목록 */
+.main-nav {
+    display: flex;
+    align-items: center;
+}
+
+.nav-list {
+    display: flex;
+    flex-wrap: wrap;
+    list-style: none;
+    gap: 8px 18px;
+}
+
+.nav-link {
+    position: relative;
+    display: inline-block;
+    padding: 8px 14px;
+    font-size: 17px;
+    font-weight: 700;
+    color: #694a32;
+    border-radius: 14px;
+    transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+/* 호버·포커스 시 부드럽게 나타나는 밑줄 */
+.nav-link::after {
+    content: "";
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 4px;
+    height: 3px;
+    background-color: #82ab5e;
+    border-radius: 99px;
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.25s ease;
+}
+
+.nav-link:hover,
+.nav-link:focus-visible {
+    color: #432b1a;
+    background-color: #f9eed8;
+}
+
+.nav-link:hover::after,
+.nav-link:focus-visible::after {
+    transform: scaleX(1);
+}
+
+/* 현재 보고 있는 페이지 메뉴 강조 */
+.nav-link.is-current {
+    color: #3f592c;
+    background-color: #e6f0da;
+}
+
+.nav-link.is-current::after {
+    background-color: #6f9453;
+    transform: scaleX(1);
+}
+
+/* =========================================================
+   3. 공통 버튼, 배지, 섹션 제목, 말풍선
+   ========================================================= */
+.section-space {
+    padding: 64px 0;
+}
+
+.section-space--tight {
+    padding: 44px 0;
+}
+
+.section-head {
+    margin-bottom: 30px;
+}
+
+.section-head--center {
+    text-align: center;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.section-kicker {
+    display: inline-block;
+    padding: 5px 14px;
+    margin-bottom: 10px;
+    border-radius: 999px;
+    background-color: #e5f0d6;
+    border: 1.5px solid #9ab97f;
+    color: #3f592c;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.section-title {
+    font-size: clamp(26px, 3.2vw, 36px);
+    line-height: 1.3;
+    margin-bottom: 10px;
+}
+
+.section-desc {
+    color: #694a32;
+    font-size: 17px;
+}
+
+/* 포근한 둥근 버튼 (누를 때 살짝 눌리는 효과 포함) */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px 24px;
+    border-radius: 999px;
+    border: 2px solid #5b3f29;
+    font-family: "Jua", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    font-size: 18px;
+    line-height: 1.2;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #5b3f29;
+    transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 #5b3f29;
+}
+
+.btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #5b3f29;
+}
+
+.btn--butter {
+    background-color: #fae08c;
+    color: #432b1a;
+}
+
+.btn--butter:hover {
+    background-color: #f6d56b;
+}
+
+.btn--green {
+    background-color: #d5e6c3;
+    color: #354d24;
+}
+
+.btn--green:hover {
+    background-color: #c5dca9;
+}
+
+.btn--cream {
+    background-color: #fffdf8;
+    color: #4a3220;
+}
+
+.btn--cream:hover {
+    background-color: #f7ebd4;
+}
+
+.btn--small {
+    padding: 9px 18px;
+    font-size: 15px;
+    box-shadow: 0 3px 0 #5b3f29;
+}
+
+.btn--small:hover {
+    box-shadow: 0 4px 0 #5b3f29;
+}
+
+.btn--small:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #5b3f29;
+}
+
+/* 마스코트 말풍선 */
+.speech-bubble {
+    position: relative;
+    background-color: #fffdf8;
+    border: 2px solid #c9ad8b;
+    border-radius: 22px;
+    padding: 16px 20px;
+    box-shadow: 0 6px 0 rgba(160, 121, 79, 0.15);
+    color: #4a3220;
+    font-size: 16px;
+    line-height: 1.65;
+}
+
+.speech-bubble strong {
+    font-family: "Jua", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    font-weight: 400;
+    color: #6b4728;
+    font-size: 17px;
+}
+
+.speech-bubble::before {
+    content: "";
+    position: absolute;
+    left: -12px;
+    top: 26px;
+    width: 18px;
+    height: 18px;
+    background-color: #fffdf8;
+    border-left: 2px solid #c9ad8b;
+    border-bottom: 2px solid #c9ad8b;
+    transform: rotate(45deg);
+}
+
+/* =========================================================
+   4. 감자 마스코트 ‘포근이’ (HTML + CSS 캐릭터)
+   - 세 페이지 모두 동일한 얼굴·비율 유지
+   - 메인: 인사(.pogeuni--wave)
+   - 도감: 요리사 모자(.pogeuni--chef)
+   - 추천: 안내 깃발(.pogeuni--flag)
+   ========================================================= */
+.mascot-stage {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.pogeuni {
+    position: relative;
+    width: 112px;
+    height: 118px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 12px;
+    cursor: default;
+    transition: transform 0.3s ease;
+}
+
+/* 메인 포근이는 천천히 위아래로 둥실둥실 */
+.pogeuni--float {
+    animation: pogeuni-float 3.4s ease-in-out infinite;
+}
+
+/* 포근이에 마우스를 올리면 살짝 기울며 인사 */
+.pogeuni:hover {
+    transform: rotate(-6deg) translateY(-4px);
+}
+
+.pogeuni:hover .pogeuni-arm--right {
+    animation: pogeuni-wave 0.55s ease-in-out infinite;
+}
+
+/* 감자 바닥 그림자 */
+.pogeuni-shadow {
+    position: absolute;
+    bottom: 2px;
+    left: 50%;
+    width: 68px;
+    height: 12px;
+    background-color: rgba(120, 82, 46, 0.18);
+    border-radius: 50%;
+    transform: translateX(-50%);
+}
+
+/* 둥글고 살짝 울퉁불퉁한 감자 몸 */
+.pogeuni-body {
+    position: relative;
+    width: 82px;
+    height: 74px;
+    background: linear-gradient(155deg, #e5ba86 0%, #d59e66 65%, #c58b52 100%);
+    border: 3px solid #5b3f29;
+    border-radius: 53% 47% 55% 45% / 58% 52% 48% 42%;
+    box-shadow: inset -6px -7px 0 rgba(145, 92, 44, 0.22);
+    z-index: 2;
+}
+
+/* 감자 특유의 작은 무늬 점 */
+.pogeuni-spot {
+    position: absolute;
+    background-color: rgba(124, 78, 39, 0.28);
+    border-radius: 50%;
+}
+
+.pogeuni-spot--1 {
+    width: 7px;
+    height: 5px;
+    top: 12px;
+    left: 14px;
+}
+
+.pogeuni-spot--2 {
+    width: 5px;
+    height: 4px;
+    bottom: 14px;
+    right: 12px;
+}
+
+/* 초록 새싹 (살짝 흔들림) */
+.pogeuni-sprout {
+    position: absolute;
+    top: -22px;
+    left: 50%;
+    width: 28px;
+    height: 24px;
+    transform-origin: bottom center;
+    transform: translateX(-50%);
+    animation: sprout-sway 2.8s ease-in-out infinite;
+    z-index: 3;
+}
+
+.pogeuni-sprout::before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 12px;
+    width: 3px;
+    height: 14px;
+    background-color: #4c6b34;
+    border-radius: 99px;
+}
+
+.sprout-leaf {
+    position: absolute;
+    top: 2px;
+    width: 14px;
+    height: 10px;
+    background-color: #8ec067;
+    border: 2px solid #4c6b34;
+}
+
+.sprout-leaf--left {
+    left: 0;
+    border-radius: 100% 0 100% 0;
+    transform: rotate(-18deg);
+}
+
+.sprout-leaf--right {
+    right: 0;
+    border-radius: 0 100% 0 100%;
+    transform: rotate(18deg);
+}
+
+/* 작은 점눈, 웃는 입, 분홍 볼 */
+.pogeuni-eye {
+    position: absolute;
+    top: 28px;
+    width: 7px;
+    height: 7px;
+    background-color: #432b1a;
+    border-radius: 50%;
+}
+
+.pogeuni-eye--left {
+    left: 22px;
+}
+
+.pogeuni-eye--right {
+    right: 22px;
+}
+
+.pogeuni-cheek {
+    position: absolute;
+    top: 37px;
+    width: 12px;
+    height: 7px;
+    background-color: #f4a4a0;
+    border-radius: 50%;
+    opacity: 0.85;
+}
+
+.pogeuni-cheek--left {
+    left: 11px;
+}
+
+.pogeuni-cheek--right {
+    right: 11px;
+}
+
+.pogeuni-mouth {
+    position: absolute;
+    top: 36px;
+    left: 50%;
+    width: 14px;
+    height: 8px;
+    border: 2.5px solid #432b1a;
+    border-top: none;
+    border-radius: 0 0 12px 12px;
+    transform: translateX(-50%);
+}
+
+/* 짧은 팔과 다리 */
+.pogeuni-arm {
+    position: absolute;
+    top: 34px;
+    width: 16px;
+    height: 9px;
+    background-color: #d8a169;
+    border: 2.5px solid #5b3f29;
+    border-radius: 99px;
+    z-index: 1;
+}
+
+.pogeuni-arm--left {
+    left: -11px;
+    transform: rotate(22deg);
+}
+
+.pogeuni-arm--right {
+    right: -11px;
+    transform-origin: left center;
+    transform: rotate(-22deg);
+}
+
+/* 메인에서 인사하는 포즈: 오른팔을 위로 들기 */
+.pogeuni--wave .pogeuni-arm--right {
+    top: 24px;
+    right: -13px;
+    transform: rotate(-42deg);
+}
+
+.pogeuni-leg {
+    position: absolute;
+    bottom: -10px;
+    width: 12px;
+    height: 12px;
+    background-color: #d0965d;
+    border: 2.5px solid #5b3f29;
+    border-radius: 6px 6px 9px 9px;
+    z-index: 1;
+}
+
+.pogeuni-leg--left {
+    left: 19px;
+}
+
+.pogeuni-leg--right {
+    right: 19px;
+}
+
+/* 도감 페이지: 요리사 모자 */
+.pogeuni-chef-hat {
+    position: absolute;
+    top: -31px;
+    left: 50%;
+    width: 48px;
+    height: 26px;
+    transform: translateX(-50%) rotate(-4deg);
+    z-index: 4;
+}
+
+.pogeuni-chef-hat::before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 7px;
+    width: 34px;
+    height: 11px;
+    background-color: #fffdf8;
+    border: 2.5px solid #5b3f29;
+    border-radius: 6px;
+}
+
+.pogeuni-chef-hat::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 3px;
+    width: 42px;
+    height: 20px;
+    background-color: #fffdf8;
+    border: 2.5px solid #5b3f29;
+    border-radius: 22px 22px 12px 12px;
+    box-shadow: inset 0 -3px 0 #efe5d3;
+}
+
+/* 요리사 모자 옆으로 새싹 살짝 빼꼼 */
+.pogeuni--chef .pogeuni-sprout {
+    top: -22px;
+    left: 78%;
+}
+
+/* 상황별 추천 페이지: 작은 안내 깃발 */
+.pogeuni-flag {
+    position: absolute;
+    top: -16px;
+    right: -20px;
+    width: 28px;
+    height: 54px;
+    z-index: 3;
+    transform: rotate(10deg);
+    transform-origin: bottom left;
+}
+
+.pogeuni-flag::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: 0;
+    width: 3px;
+    height: 52px;
+    background-color: #5b3f29;
+    border-radius: 99px;
+}
+
+.pogeuni-flag::after {
+    content: "";
+    position: absolute;
+    left: 5px;
+    top: 3px;
+    width: 24px;
+    height: 17px;
+    background-color: #fae08c;
+    border: 2px solid #5b3f29;
+    border-radius: 2px 10px 10px 2px;
+    box-shadow: inset 0 -4px 0 #d5e6c3;
+}
+
+/* =========================================================
+   5. 따뜻한 김 모션 (수프·구운 감자 등 일러스트 위 장식)
+   ========================================================= */
+.illust-frame {
+    position: relative;
+    overflow: hidden;
+    border-radius: 20px;
+    border: 2px solid #d9c2a3;
+    background-color: #fcf5e6;
+}
+
+.illust-frame img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.steam-group {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 14px;
+    pointer-events: none;
+    z-index: 3;
+}
+
+.steam {
+    width: 10px;
+    height: 26px;
+    border: 3px solid rgba(255, 252, 245, 0.9);
+    border-color: rgba(255, 252, 245, 0.88) transparent transparent rgba(255, 252, 245, 0.88);
+    border-radius: 50%;
+    filter: drop-shadow(0 1px 2px rgba(91, 63, 41, 0.25));
+    animation: steam-rise 3s ease-in-out infinite;
+}
+
+.steam:nth-child(2) {
+    height: 32px;
+    animation-delay: 0.9s;
+}
+
+.steam:nth-child(3) {
+    height: 24px;
+    animation-delay: 1.7s;
+}
+
+/* =========================================================
+   6. 메인 페이지 (index.html)
+   ========================================================= */
+.hero-section {
+    padding: 42px 0 56px;
+}
+
+.hero-layout {
+    display: grid;
+    grid-template-columns: 1.05fr 1.15fr;
+    gap: 34px;
+    align-items: center;
+    background-color: #fffdf8;
+    border: 2px solid #dec7a8;
+    border-radius: 30px;
+    padding: 36px;
+    box-shadow: 0 12px 0 rgba(166, 126, 82, 0.13);
+}
+
+.hero-copy h1 {
+    font-size: clamp(32px, 4.2vw, 48px);
+    line-height: 1.24;
+    margin-bottom: 16px;
+    color: #432b1a;
+}
+
+.hero-copy .hero-lead {
+    font-size: 18px;
+    color: #694a32;
+    margin-bottom: 24px;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 26px;
+}
+
+.hero-art {
+    position: relative;
+}
+
+.hero-art-frame {
+    position: relative;
+    border-radius: 24px;
+    overflow: hidden;
+    border: 2.5px solid #c9a780;
+    box-shadow: 0 10px 22px rgba(91, 63, 41, 0.12);
+}
+
+.hero-art-frame img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+}
+
+.hero-caption {
+    margin-top: 12px;
+    text-align: center;
+    font-size: 15px;
+    color: #7c5c3e;
+}
+
+/* [식감으로 고르기] 4개 카드 */
+.texture-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.texture-card {
+    display: flex;
+    flex-direction: column;
+    background-color: #fffdf8;
+    border: 2px solid #dec7a8;
+    border-radius: 24px;
+    padding: 18px;
+    box-shadow: 0 8px 0 rgba(166, 126, 82, 0.13);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.texture-card:hover {
+    transform: translateY(-7px);
+    border-color: #82ab5e;
+    box-shadow: 0 14px 0 rgba(130, 171, 94, 0.22);
+}
+
+.texture-thumb {
+    border-radius: 16px;
+    overflow: hidden;
+    border: 2px solid #e6d4ba;
+    margin-bottom: 14px;
+    background-color: #fbf3e4;
+}
+
+.texture-thumb img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+/* 식감 카드 호버 시 그림이 살짝 기울어짐 */
+.texture-card:hover .texture-thumb img {
+    transform: rotate(-2.5deg) scale(1.05);
+}
+
+.texture-tag {
+    display: inline-block;
+    align-self: flex-start;
+    padding: 3px 11px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.texture-tag--crispy {
+    background-color: #fde4b4;
+    color: #7a4b14;
+}
+
+.texture-tag--fluffy {
+    background-color: #fae08c;
+    color: #664910;
+}
+
+.texture-tag--chewy {
+    background-color: #dcebd0;
+    color: #3a5727;
+}
+
+.texture-tag--soft {
+    background-color: #f6e5d5;
+    color: #6c4627;
+}
+
+.texture-card h3 {
+    font-size: 24px;
+    margin-bottom: 6px;
+}
+
+.texture-dishes {
+    font-size: 15px;
+    font-weight: 700;
+    color: #6f9453;
+    margin-bottom: 8px;
+}
+
+.texture-card p {
+    font-size: 15px;
+    color: #694a32;
+    margin-bottom: 14px;
+    flex-grow: 1;
+}
+
+.texture-go {
+    font-family: "Jua", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    font-size: 16px;
+    color: #5b3f29;
+}
+
+/* [감자 한 알의 변신] 4가지 조리법 — 띠 형태 레이아웃 + CSS 그림 */
+.transform-band {
+    background-color: #f6ecda;
+    border-top: 2px dashed #d9c09d;
+    border-bottom: 2px dashed #d9c09d;
+}
+
+.method-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.method-item {
+    background-color: #fffdf8;
+    border: 2px solid #dec7a8;
+    border-radius: 22px;
+    padding: 22px 18px;
+    text-align: center;
+    box-shadow: 0 7px 0 rgba(166, 126, 82, 0.12);
+}
+
+.method-item h3 {
+    font-size: 22px;
+    margin: 14px 0 6px;
+}
+
+.method-result {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background-color: #fff0b8;
+    color: #6a4a12;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.method-item p {
+    font-size: 15px;
+    color: #694a32;
+    text-align: left;
+}
+
+/* CSS로 만든 4가지 조리법 그림 */
+.css-art {
+    position: relative;
+    width: 92px;
+    height: 92px;
+    margin: 0 auto;
+    border-radius: 50%;
+    background-color: #fdf6e6;
+    border: 2px solid #dec7a8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 1) 삶기: 초록 냄비와 작은 물방울 */
+.art-boil .pot-body {
+    position: relative;
+    width: 50px;
+    height: 30px;
+    margin-top: 16px;
+    background-color: #9dc27e;
+    border: 2.5px solid #4c6b34;
+    border-radius: 6px 6px 16px 16px;
+}
+
+.art-boil .pot-body::before {
+    content: "";
+    position: absolute;
+    top: -8px;
+    left: -4px;
+    width: 54px;
+    height: 8px;
+    background-color: #cde0b8;
+    border: 2.5px solid #4c6b34;
+    border-radius: 99px;
+}
+
+.art-boil .pot-body::after {
+    content: "";
+    position: absolute;
+    top: -22px;
+    left: 11px;
+    width: 8px;
+    height: 8px;
+    background-color: #fffdf8;
+    border: 2px solid #82ab5e;
+    border-radius: 50%;
+    box-shadow: 15px -5px 0 -1px #fffdf8, 15px -5px 0 1px #82ab5e;
+}
+
+/* 2) 굽기: 반 가른 감자와 버터 */
+.art-bake .baked-oval {
+    position: relative;
+    width: 56px;
+    height: 38px;
+    background-color: #c58c56;
+    border: 2.5px solid #5b3f29;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 6px #f7e3a1;
+}
+
+.art-bake .baked-oval::before {
+    content: "";
+    position: absolute;
+    top: 10px;
+    left: 19px;
+    width: 14px;
+    height: 12px;
+    background-color: #fae08c;
+    border: 2px solid #5b3f29;
+    border-radius: 3px;
+    transform: rotate(-10deg);
+}
+
+.art-bake .baked-oval::after {
+    content: "";
+    position: absolute;
+    top: -12px;
+    left: 23px;
+    width: 6px;
+    height: 6px;
+    background-color: #f3c15b;
+    border-radius: 50%;
+    box-shadow: -14px 4px 0 #f3c15b, 14px 4px 0 #f3c15b;
+}
+
+/* 3) 튀기기: 바삭한 프라이팬과 감자 조각 */
+.art-fry .pan-circle {
+    position: relative;
+    width: 48px;
+    height: 48px;
+    background-color: #7c5c44;
+    border: 2.5px solid #432b1a;
+    border-radius: 50%;
+}
+
+.art-fry .pan-circle::before {
+    content: "";
+    position: absolute;
+    bottom: -10px;
+    right: -12px;
+    width: 22px;
+    height: 7px;
+    background-color: #5b3f29;
+    border-radius: 99px;
+    transform: rotate(38deg);
+}
+
+.art-fry .pan-circle::after {
+    content: "";
+    position: absolute;
+    top: 11px;
+    left: 9px;
+    width: 25px;
+    height: 16px;
+    background-color: #f2be5c;
+    border: 2px solid #5b3f29;
+    border-radius: 8px;
+    box-shadow: inset 0 -3px 0 #d99536;
+}
+
+/* 4) 갈아서 익히기: 강판과 동글동글 반죽 */
+.art-grate .grate-bowl {
+    position: relative;
+    width: 54px;
+    height: 28px;
+    margin-top: 18px;
+    background-color: #f2dec1;
+    border: 2.5px solid #5b3f29;
+    border-radius: 6px 6px 26px 26px;
+}
+
+.art-grate .grate-bowl::before {
+    content: "";
+    position: absolute;
+    top: -15px;
+    left: 6px;
+    width: 38px;
+    height: 18px;
+    background-color: #fff6dc;
+    border: 2.5px solid #5b3f29;
+    border-radius: 50% 50% 20% 20%;
+}
+
+.art-grate .grate-bowl::after {
+    content: "";
+    position: absolute;
+    top: -23px;
+    right: 6px;
+    width: 7px;
+    height: 22px;
+    background-color: #c58c56;
+    border: 2px solid #5b3f29;
+    border-radius: 99px;
+    transform: rotate(24deg);
+}
+
+/* [오늘의 감자 상식] 메모지(노트) 스타일 */
+.memo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.memo-note {
+    position: relative;
+    background-color: #fffbe9;
+    border: 2px solid #d9c095;
+    border-radius: 20px;
+    padding: 30px 24px 24px;
+    box-shadow: 0 8px 0 rgba(166, 126, 82, 0.12);
+}
+
+.memo-note--green {
+    background-color: #f2f8ea;
+    border-color: #b4cc9d;
+}
+
+.memo-note--cream {
+    background-color: #fffdf8;
+    border-color: #dec7a8;
+}
+
+/* 메모지 위 마스킹 테이프 장식 */
+.memo-note::before {
+    content: "";
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    width: 72px;
+    height: 18px;
+    background-color: rgba(250, 224, 140, 0.85);
+    border: 1.5px solid rgba(181, 131, 82, 0.45);
+    border-radius: 4px;
+    transform: translateX(-50%) rotate(-2deg);
+}
+
+.memo-note--green::before {
+    background-color: rgba(213, 230, 195, 0.9);
+    transform: translateX(-50%) rotate(2deg);
+}
+
+.memo-note h3 {
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.memo-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 16px;
+    color: #5a3e28;
+}
+
+.memo-list li {
+    position: relative;
+    padding-left: 18px;
+}
+
+.memo-list li::before {
+    content: "•";
+    position: absolute;
+    left: 2px;
+    color: #6f9453;
+    font-weight: 700;
+}
+
+/* 메인 하단 요리 도감 안내 배너 */
+.next-banner {
+    background-color: #e9f2dd;
+    border: 2px solid #9ab97f;
+    border-radius: 28px;
+    padding: 34px 36px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    box-shadow: 0 10px 0 rgba(111, 148, 83, 0.16);
+}
+
+.next-banner h2 {
+    font-size: clamp(24px, 3vw, 32px);
+    margin-bottom: 6px;
+}
+
+.next-banner p {
+    color: #465e34;
+    font-size: 17px;
+}
+
+/* =========================================================
+   7. 요리 도감 페이지 (cookbook.html)
+   ========================================================= */
+.sub-hero {
+    padding: 40px 0 34px;
+    background-color: #f6ecda;
+    border-bottom: 2px solid #dfc8a9;
+}
+
+.sub-hero-inner {
+    display: grid;
+    grid-template-columns: 1.25fr 0.95fr;
+    gap: 28px;
+    align-items: center;
+}
+
+.sub-hero h1 {
+    font-size: clamp(30px, 4vw, 44px);
+    line-height: 1.25;
+    margin-bottom: 12px;
+}
+
+.sub-hero p {
+    font-size: 18px;
+    color: #694a32;
+}
+
+/* 식감 4구역 바로가기 앵커 메뉴 */
+.anchor-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.anchor-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 18px;
+    background-color: #fffdf8;
+    border: 2px solid #c9a780;
+    border-radius: 999px;
+    font-family: "Jua", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    font-size: 17px;
+    color: #4a3220;
+    box-shadow: 0 3px 0 rgba(139, 98, 57, 0.18);
+    transition: transform 0.18s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.anchor-pill:hover {
+    transform: translateY(-2px);
+    background-color: #fae08c;
+    border-color: #5b3f29;
+}
+
+.anchor-pill:active {
+    transform: translateY(2px);
+}
+
+/* 식감별 도감 구역 */
+.texture-group {
+    padding: 50px 0 18px;
+}
+
+.group-header {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+    padding-bottom: 12px;
+    margin-bottom: 24px;
+    border-bottom: 3px dotted #d7bc96;
+}
+
+.group-header h2 {
+    font-size: clamp(26px, 3vw, 34px);
+}
+
+.group-header p {
+    color: #77563a;
+    font-size: 16px;
+}
+
+/* 요리 도감 엔트리 카드 */
+.dish-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.dish-entry {
+    display: grid;
+    grid-template-columns: 0.9fr 1.35fr;
+    gap: 28px;
+    align-items: start;
+    background-color: #fffdf8;
+    border: 2px solid #dec7a8;
+    border-radius: 26px;
+    padding: 26px;
+    box-shadow: 0 9px 0 rgba(166, 126, 82, 0.12);
+}
+
+.dish-entry--alt {
+    background-color: #fffaf0;
+}
+
+.dish-visual {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.dish-body {
+    min-width: 0;
+}
+
+.dish-title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.dish-title-row h3 {
+    font-size: 28px;
+    line-height: 1.25;
+}
+
+.dish-oneliner {
+    font-size: 17px;
+    color: #694a32;
+    margin-bottom: 16px;
+}
+
+/* 식감 / 시간 / 난이도 작은 정보 영역 */
+.dish-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.meta-chip {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 12px;
+    background-color: #f6ecda;
+    border: 1.5px solid #dec7a8;
+    font-size: 14px;
+    font-weight: 700;
+    color: #5a3e28;
+}
+
+.meta-chip--green {
+    background-color: #e6f0da;
+    border-color: #acc791;
+    color: #3a5727;
+}
+
+/* 재료 + 조리 순서 2단 구성 */
+.dish-details-grid {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 18px;
+    margin-bottom: 16px;
+}
+
+.ingredient-box {
+    background-color: #fdf6e7;
+    border: 1.5px solid #e4d0b3;
+    border-radius: 16px;
+    padding: 16px 18px;
+}
+
+.ingredient-box h4,
+.steps-box h4 {
+    font-size: 18px;
+    margin-bottom: 8px;
+    color: #4a3220;
+}
+
+.ingredient-box ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 15px;
+    color: #5b402a;
+}
+
+.ingredient-box li {
+    position: relative;
+    padding-left: 14px;
+}
+
+.ingredient-box li::before {
+    content: "·";
+    position: absolute;
+    left: 2px;
+    font-weight: 700;
+    color: #8d5b34;
+}
+
+.steps-box {
+    background-color: #ffffff;
+    border: 1.5px solid #e4d0b3;
+    border-radius: 16px;
+    padding: 16px 18px;
+}
+
+.steps-box ol {
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-size: 15px;
+    color: #533a25;
+}
+
+/* 맛있게 만드는 팁 (details / summary) */
+.tip-box {
+    background-color: #f1f7e9;
+    border: 1.5px solid #b5ce9f;
+    border-radius: 16px;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+}
+
+.tip-box summary {
+    list-style: none;
+    cursor: pointer;
+    font-family: "Jua", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    font-size: 17px;
+    color: #3a5727;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.tip-box summary::-webkit-details-marker {
+    display: none;
+}
+
+.tip-box summary::after {
+    content: "＋";
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background-color: #d5e6c3;
+    color: #354d24;
+    font-size: 16px;
+    flex-shrink: 0;
+    transition: transform 0.25s ease, background-color 0.2s ease;
+}
+
+.tip-box[open] summary::after {
+    content: "－";
+    background-color: #fae08c;
+    color: #432b1a;
+    transform: rotate(180deg);
+}
+
+.tip-box p {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed #b5ce9f;
+    font-size: 15px;
+    color: #415931;
+}
+
+.dish-footer-link {
+    display: flex;
+    justify-content: flex-end;
+}
+
+/* [한눈에 비교] 표 — 좁은 화면에서도 페이지가 밀리지 않도록 감싸기 */
+.compare-section {
+    padding: 56px 0 68px;
+}
+
+.table-scroll {
+    width: 100%;
+    overflow-x: auto;
+    background-color: #fffdf8;
+    border: 2px solid #dec7a8;
+    border-radius: 24px;
+    box-shadow: 0 9px 0 rgba(166, 126, 82, 0.12);
+}
+
+.compare-table {
+    width: 100%;
+    min-width: 660px;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 16px;
+}
+
+.compare-table thead th {
+    background-color: #fae6a2;
+    color: #432b1a;
+    font-family: "Jua", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+    padding: 16px 18px;
+    border-bottom: 2px solid #d9be8d;
+}
+
+.compare-table tbody td {
+    padding: 14px 18px;
+    border-bottom: 1px solid #ece0cd;
+    color: #533a25;
+}
+
+.compare-table tbody tr:nth-child(even) {
+    background-color: #fdf8ee;
+}
+
+.compare-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.table-link {
+    font-weight: 700;
+    color: #517238;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.table-link:hover {
+    color: #432b1a;
+}
+
+.table-hint {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #7c5c3e;
+    text-align: right;
+}
+
+/* =========================================================
+   8. 상황별 추천 페이지 (recommend.html)
+   ========================================================= */
+
+/* [내 기분으로 골라보기] 라디오 + CSS :checked 선택자 */
+.mood-picker-box {
+    background-color: #fffdf8;
+    border: 2px solid #dec7a8;
+    border-radius: 28px;
+    padding: 32px;
+    box-shadow: 0 10px 0 rgba(166, 126, 82, 0.13);
+}
+
+.mood-selector {
+    position: relative;
+}
+
+/* 화면에서는 숨기되 키보드 탭 이동이 가능하도록 처리 */
+.mood-radio {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+}
+
+.mood-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 24px;
+}
+
+.mood-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 16px 18px;
+    background-color: #fdf5e4;
+    border: 2px solid #d9c09d;
+    border-radius: 18px;
+    font-family: "Jua", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    font-size: 20px;
+    color: #5a3e28;
+    cursor: pointer;
+    text-align: center;
+    box-shadow: 0 4px 0 rgba(139, 98, 57, 0.15);
+    transition: transform 0.18s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.18s ease;
+}
+
+.mood-label:hover {
+    transform: translateY(-2px);
+    background-color: #faeccb;
+}
+
+/* 라디오가 키보드 포커스를 받으면 연결된 라벨 강조 */
+#mood-crispy:focus-visible ~ .mood-tabs label[for="mood-crispy"],
+#mood-warm:focus-visible ~ .mood-tabs label[for="mood-warm"],
+#mood-hearty:focus-visible ~ .mood-tabs label[for="mood-hearty"] {
+    outline: 3px solid #6f9453;
+    outline-offset: 3px;
+}
+
+/* 선택된 라디오 항목을 뚜렷하게 강조 */
+#mood-crispy:checked ~ .mood-tabs label[for="mood-crispy"],
+#mood-warm:checked ~ .mood-tabs label[for="mood-warm"],
+#mood-hearty:checked ~ .mood-tabs label[for="mood-hearty"] {
+    background-color: #fae08c;
+    border-color: #5b3f29;
+    color: #432b1a;
+    box-shadow: 0 4px 0 #5b3f29;
+}
+
+#mood-crispy:checked ~ .mood-tabs label[for="mood-crispy"]::before,
+#mood-warm:checked ~ .mood-tabs label[for="mood-warm"]::before,
+#mood-hearty:checked ~ .mood-tabs label[for="mood-hearty"]::before {
+    content: "✔";
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background-color: #6f9453;
+    color: #ffffff;
+    font-family: "Gowun Dodum", sans-serif;
+    font-size: 14px;
+}
+
+/* 선택 결과 패널 기본 숨김 */
+.mood-panel {
+    display: none;
+    background-color: #f6f9ef;
+    border: 2px solid #b5ce9f;
+    border-radius: 22px;
+    padding: 26px;
+}
+
+/* 체크된 항목에 해당하는 패널만 보이기 */
+#mood-crispy:checked ~ .mood-panels .mood-panel--crispy,
+#mood-warm:checked ~ .mood-panels .mood-panel--warm,
+#mood-hearty:checked ~ .mood-panels .mood-panel--hearty {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 24px;
+    align-items: center;
+    animation: panel-appear 0.28s ease;
+}
+
+.mood-panel-text h3 {
+    font-size: 26px;
+    margin-bottom: 10px;
+}
+
+.mood-panel-text p {
+    font-size: 16px;
+    color: #485f36;
+    margin-bottom: 16px;
+}
+
+.mood-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* 6가지 상황 카드 */
+.scene-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 26px;
+}
+
+.scene-card {
+    background-color: #fffdf8;
+    border: 2px solid #dec7a8;
+    border-radius: 26px;
+    padding: 24px;
+    box-shadow: 0 9px 0 rgba(166, 126, 82, 0.12);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.scene-card--tinted {
+    background-color: #fff9ec;
+}
+
+.scene-top {
+    display: grid;
+    grid-template-columns: 0.95fr 1.05fr;
+    gap: 18px;
+    align-items: center;
+}
+
+.scene-visual {
+    position: relative;
+}
+
+/* 상황을 보여 주는 작은 CSS 배지 일러스트 */
+.scene-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 4;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background-color: rgba(255, 252, 245, 0.94);
+    border: 1.5px solid #c9a780;
+    font-family: "Jua", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    font-size: 14px;
+    color: #4a3220;
+    box-shadow: 0 3px 6px rgba(91, 63, 41, 0.12);
+}
+
+.scene-dot {
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    border: 1.5px solid #5b3f29;
+}
+
+.scene-dot--rain {
+    background-color: #a9cbe4;
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+}
+
+.scene-dot--sun {
+    background-color: #fae08c;
+}
+
+.scene-dot--night {
+    background-color: #9ba8d6;
+}
+
+.scene-dot--warm {
+    background-color: #f4b692;
+}
+
+.scene-dot--leaf {
+    background-color: #9dc27e;
+    border-radius: 100% 0 100% 0;
+}
+
+.scene-dot--hearty {
+    background-color: #d59e66;
+}
+
+.scene-heading h3 {
+    font-size: 25px;
+    margin-bottom: 4px;
+}
+
+.scene-dish-name {
+    display: inline-block;
+    padding: 3px 12px;
+    border-radius: 999px;
+    background-color: #fae6a2;
+    color: #5b3f29;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.scene-reason {
+    font-size: 16px;
+    color: #5b402a;
+}
+
+.scene-pairing {
+    background-color: #f5f9ee;
+    border: 1.5px dashed #a9c492;
+    border-radius: 14px;
+    padding: 12px 16px;
+    font-size: 15px;
+    color: #3f592c;
+}
+
+.scene-pairing strong {
+    font-family: "Jua", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    margin-right: 6px;
+}
+
+.scene-actions {
+    margin-top: auto;
+    display: flex;
+    justify-content: flex-end;
+}
+
+/* =========================================================
+   9. 공통 푸터
+   ========================================================= */
+.site-footer {
+    background-color: #4a3220;
+    color: #f7ecd9;
+    padding: 34px 0;
+    margin-top: 36px;
+    border-top: 4px solid #c9a780;
+}
+
+.footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.footer-brand {
+    font-family: "Jua", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    font-size: 22px;
+    color: #fae08c;
+    margin-bottom: 4px;
+}
+
+.footer-copy {
+    font-size: 14px;
+    color: #e4d4be;
+}
+
+.footer-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    list-style: none;
+}
+
+.footer-nav a {
+    font-size: 16px;
+    padding: 4px 8px;
+    border-radius: 8px;
+    transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.footer-nav a:hover {
+    color: #fae08c;
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+/* =========================================================
+   10. CSS 키프레임 애니메이션
+   ========================================================= */
+@keyframes pogeuni-float {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+@keyframes pogeuni-wave {
+    0%,
+    100% {
+        transform: rotate(-42deg);
+    }
+    50% {
+        transform: rotate(-16deg);
+    }
+}
+
+@keyframes sprout-sway {
+    0%,
+    100% {
+        transform: translateX(-50%) rotate(-5deg);
+    }
+    50% {
+        transform: translateX(-50%) rotate(6deg);
+    }
+}
+
+@keyframes steam-rise {
+    0% {
+        opacity: 0;
+        transform: translateY(10px) scale(0.85);
+    }
+    40% {
+        opacity: 0.85;
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-18px) scale(1.1);
+    }
+}
+
+@keyframes panel-appear {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================================
+   11. 반응형 미디어 쿼리 (PC 너비 변화 & 모바일 대응)
+   ========================================================= */
+
+/* 중간 PC / 태블릿 가로 (1024px 이하) */
+@media (max-width: 1024px) {
+    .hero-layout {
+        grid-template-columns: 1fr;
+        padding: 28px;
+    }
+
+    .texture-grid,
+    .method-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .sub-hero-inner {
+        grid-template-columns: 1fr;
+    }
+
+    .dish-entry {
+        grid-template-columns: 1fr;
+    }
+
+    .scene-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* 작은 창 / 태블릿 세로 (768px 이하) */
+@media (max-width: 768px) {
+    body {
+        font-size: 16px;
+    }
+
+    .section-space {
+        padding: 46px 0;
+    }
+
+    .memo-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dish-details-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .mood-tabs {
+        grid-template-columns: 1fr;
+    }
+
+    #mood-crispy:checked ~ .mood-panels .mood-panel--crispy,
+    #mood-warm:checked ~ .mood-panels .mood-panel--warm,
+    #mood-hearty:checked ~ .mood-panels .mood-panel--hearty {
+        grid-template-columns: 1fr;
+    }
+
+    .scene-top {
+        grid-template-columns: 1fr;
+    }
+
+    .mascot-stage {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+    }
+
+    .speech-bubble::before {
+        left: 34px;
+        top: -11px;
+        border-left: 2px solid #c9ad8b;
+        border-top: 2px solid #c9ad8b;
+        border-bottom: none;
+    }
+}
+
+/* 모바일 화면 (560px 이하) */
+@media (max-width: 560px) {
+    .container {
+        padding: 0 16px;
+    }
+
+    .header-inner {
+        justify-content: center;
+    }
+
+    .nav-list {
+        justify-content: center;
+    }
+
+    .hero-layout,
+    .dish-entry,
+    .mood-picker-box,
+    .scene-card,
+    .next-banner {
+        padding: 20px;
+    }
+
+    .texture-grid,
+    .method-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .btn {
+        width: 100%;
+    }
+
+    .dish-footer-link .btn,
+    .scene-actions .btn,
+    .mood-links .btn {
+        width: auto;
+    }
+}
+
+/* =========================================================
+   12. 움직임 줄이기 설정 (접근성)
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
