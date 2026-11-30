@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>포근포근 감자도감 — 처음</title>
+    <!-- 둥근 제목용 Jua, 부드러운 본문용 Gowun Dodum 정식 웹폰트 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&amp;family=Jua&amp;display=swap" rel="stylesheet">
+    <!-- 세 페이지가 함께 사용하는 유일한 CSS 파일 -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">본문으로 바로 가기</a>
+
+    <!-- 공통 상단 메뉴 -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="index.html" class="brand-link">
+                <span class="mini-pogeuni" aria-hidden="true"></span>
+                <span class="site-title">포근포근 <span>감자도감</span></span>
+            </a>
+            <nav class="main-nav" aria-label="주 메뉴">
+                <ul class="nav-list">
+                    <li><a href="index.html" class="nav-link is-current" aria-current="page">처음</a></li>
+                    <li><a href="cookbook.html" class="nav-link">요리 도감</a></li>
+                    <li><a href="recommend.html" class="nav-link">상황별 추천</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <!-- 첫 화면: 큰 감자 일러스트 + 인사하는 마스코트 포근이 -->
+        <section class="hero-section">
+            <div class="container">
+                <div class="hero-layout">
+                    <div class="hero-copy">
+                        <span class="section-kicker">그림책처럼 펼치는 감자 이야기</span>
+                        <h1>오늘은 어떤 감자가 끌려?</h1>
+                        <p class="hero-lead">
+                            같은 감자 한 알도 어떻게 익히느냐에 따라 바삭하기도, 포슬포슬하기도,
+                            쫀득하거나 사르르 부드러워지기도 합니다. 지금 끌리는 식감부터
+                            나에게 딱 맞는 감자 요리를 함께 찾아보세요.
+                        </p>
+
+                        <div class="hero-actions">
+                            <a href="cookbook.html" class="btn btn--butter">요리 도감 구경하기</a>
+                            <a href="recommend.html" class="btn btn--green">상황별 추천받기</a>
+                        </div>
+
+                        <!-- 인사하는 마스코트 ‘포근이’와 안내 말풍선 -->
+                        <div class="mascot-stage">
+                            <div class="pogeuni pogeuni--wave pogeuni--float" role="img" aria-label="인사하는 감자 마스코트 포근이">
+                                <span class="pogeuni-shadow" aria-hidden="true"></span>
+                                <div class="pogeuni-body">
+                                    <span class="pogeuni-sprout" aria-hidden="true">
+                                        <span class="sprout-leaf sprout-leaf--left"></span>
+                                        <span class="sprout-leaf sprout-leaf--right"></span>
+                                    </span>
+                                    <span class="pogeuni-spot pogeuni-spot--1" aria-hidden="true"></span>
+                                    <span class="pogeuni-spot pogeuni-spot--2" aria-hidden="true"></span>
+                                    <span class="pogeuni-eye pogeuni-eye--left" aria-hidden="true"></span>
+                                    <span class="pogeuni-eye pogeuni-eye--right" aria-hidden="true"></span>
+                                    <span class="pogeuni-cheek pogeuni-cheek--left" aria-hidden="true"></span>
+                                    <span class="pogeuni-cheek pogeuni-cheek--right" aria-hidden="true"></span>
+                                    <span class="pogeuni-mouth" aria-hidden="true"></span>
+                                    <span class="pogeuni-arm pogeuni-arm--left" aria-hidden="true"></span>
+                                    <span class="pogeuni-arm pogeuni-arm--right" aria-hidden="true"></span>
+                                    <span class="pogeuni-leg pogeuni-leg--left" aria-hidden="true"></span>
+                                    <span class="pogeuni-leg pogeuni-leg--right" aria-hidden="true"></span>
+                                </div>
+                            </div>
+                            <div class="speech-bubble">
+                                <strong>안녕! 나는 감자 안내자 포근이야.</strong><br>
+                                아래에서 마음에 드는 식감을 고르면 도감의 해당 요리 구역으로 바로 안내해 줄게!
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="hero-art">
+                        <div class="hero-art-frame">
+                            <img src="img/main.jpg" alt="햇살 드는 따뜻한 부엌 식탁 위에 담긴 통통한 감자와 버터, 초록 허브 일러스트">
+                            <!-- 그림책 느낌의 둥실둥실 식감 배지 -->
+                            <span class="float-chip float-chip--1" aria-hidden="true">바삭바삭!</span>
+                            <span class="float-chip float-chip--2" aria-hidden="true">포슬포슬~</span>
+                            <span class="float-chip float-chip--3" aria-hidden="true">쫀득쫀득!</span>
+                        </div>
+                        <p class="hero-caption">햇살 드는 부엌에서 시작하는 여덟 가지 감자 요리 여행</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- [식감으로 고르기] 4개 식감 카드 -> cookbook.html 해당 구역으로 이동 -->
+        <section class="section-space">
+            <div class="container">
+                <div class="section-head section-head--center">
+                    <span class="section-kicker">식감으로 고르기</span>
+                    <h2 class="section-title">입안에서 느껴지는 네 가지 감자 식감</h2>
+                    <p class="section-desc">원하는 식감 카드를 누르면 요리 도감의 해당 구역으로 바로 이동합니다.</p>
+                </div>
+
+                <div class="texture-grid">
+                    <a href="cookbook.html#texture-crispy" class="texture-card">
+                        <div class="texture-thumb">
+                            <img src="img/gamjajeon.jpg" alt="노릇하고 바삭하게 부친 감자전 일러스트">
+                        </div>
+                        <span class="texture-tag texture-tag--crispy">바삭바삭</span>
+                        <h3>바삭한 감자</h3>
+                        <p class="texture-dishes">감자전 · 해시브라운</p>
+                        <p>기름에 노릇하게 구워 가장자리까지 경쾌하게 씹히는 고소한 식감입니다.</p>
+                        <span class="texture-go">바삭한 요리 보러 가기 →</span>
+                    </a>
+
+                    <a href="cookbook.html#texture-fluffy" class="texture-card">
+                        <div class="texture-thumb">
+                            <img src="img/baked.jpg" alt="버터가 녹아드는 포슬포슬한 구운 감자 일러스트">
+                        </div>
+                        <span class="texture-tag texture-tag--fluffy">포슬포슬</span>
+                        <h3>포슬한 감자</h3>
+                        <p class="texture-dishes">구운 감자 · 감자수프</p>
+                        <p>속까지 보드랍게 익어 숟가락으로 떠먹을 때 담백하고 따뜻한 맛이 퍼집니다.</p>
+                        <span class="texture-go">포슬한 요리 보러 가기 →</span>
+                    </a>
+
+                    <a href="cookbook.html#texture-chewy" class="texture-card">
+                        <div class="texture-thumb">
+                            <img src="img/ongsimi.jpg" alt="따뜻한 국물 속 쫀득한 감자옹심이 일러스트">
+                        </div>
+                        <span class="texture-tag texture-tag--chewy">쫀득쫀득</span>
+                        <h3>쫀득한 감자</h3>
+                        <p class="texture-dishes">감자옹심이 · 감자뇨키</p>
+                        <p>감자 전분의 찰기를 살려 반죽해 씹을수록 탱글하고 쫄깃한 재미가 있습니다.</p>
+                        <span class="texture-go">쫀득한 요리 보러 가기 →</span>
+                    </a>
+
+                    <a href="cookbook.html#texture-soft" class="texture-card">
+                        <div class="texture-thumb">
+                            <img src="img/mashed.jpg" alt="버터를 올린 부드러운 매시드 포테이토 일러스트">
+                        </div>
+                        <span class="texture-tag texture-tag--soft">사르르 부드러운</span>
+                        <h3>부드러운 감자</h3>
+                        <p class="texture-dishes">매시드 포테이토 · 감자샐러드</p>
+                        <p>곱게 으깬 감자에 버터나 마요네즈를 더해 입안에서 사르르 녹는 식감입니다.</p>
+                        <span class="texture-go">부드러운 요리 보러 가기 →</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- [감자 한 알의 변신] 4가지 조리법: 살아 움직이는 CSS 요리 과정 모션 -->
+        <section class="section-space transform-band">
+            <div class="container">
+                <div class="section-head">
+                    <span class="section-kicker">감자 한 알의 변신</span>
+                    <h2 class="section-title">조리법에 따라 식감이 달라지는 이유</h2>
+                    <p class="section-desc">
+                        감자 속에는 수분과 전분이 풍부합니다. 열과 기름, 물이 전분과 만나는 방식에 따라
+                        전혀 다른 식감이 만들어집니다.
+                    </p>
+                </div>
+
+                <div class="method-grid">
+                    <article class="method-item">
+                        <div class="css-art art-boil" aria-hidden="true">
+                            <span class="boil-bubble b1"></span>
+                            <span class="boil-bubble b2"></span>
+                            <span class="boil-bubble b3"></span>
+                            <div class="pot-lid"></div>
+                            <div class="pot-body"></div>
+                        </div>
+                        <h3>삶기</h3>
+                        <span class="method-result">촉촉 · 부드러움</span>
+                        <p>물속에서 천천히 익으면 전분이 수분을 머금어 부드러워집니다. 으깨는 매시드 포테이토나 샐러드에 잘 어울립니다.</p>
+                    </article>
+
+                    <article class="method-item">
+                        <div class="css-art art-bake" aria-hidden="true">
+                            <span class="heat-wave w1"></span>
+                            <span class="heat-wave w2"></span>
+                            <span class="heat-wave w3"></span>
+                            <div class="baked-oval">
+                                <span class="melting-butter"></span>
+                            </div>
+                        </div>
+                        <h3>굽기</h3>
+                        <span class="method-result">포슬 · 고소함</span>
+                        <p>오븐이나 팬의 마른 열기로 수분이 조금 날아가면서 속살이 뭉실뭉실하고 포슬포슬한 질감으로 변합니다.</p>
+                    </article>
+
+                    <article class="method-item">
+                        <div class="css-art art-fry" aria-hidden="true">
+                            <span class="fry-spark s1"></span>
+                            <span class="fry-spark s2"></span>
+                            <span class="fry-spark s3"></span>
+                            <div class="pan-circle">
+                                <span class="fry-piece p1"></span>
+                                <span class="fry-piece p2"></span>
+                            </div>
+                        </div>
+                        <h3>튀기기</h3>
+                        <span class="method-result">겉바속촉 · 바삭함</span>
+                        <p>뜨거운 기름이 겉면의 물기를 빠르게 날려 단단하고 바삭한 껍질을 만들고, 안쪽은 촉촉하게 지켜 줍니다.</p>
+                    </article>
+
+                    <article class="method-item">
+                        <div class="css-art art-grate" aria-hidden="true">
+                            <div class="grater-board"></div>
+                            <span class="grate-potato"></span>
+                            <div class="grate-bowl">
+                                <span class="grate-batter"></span>
+                            </div>
+                        </div>
+                        <h3>갈아서 익히기</h3>
+                        <span class="method-result">쫀득 · 찰짐</span>
+                        <p>생감자를 갈면 세포 속 전분이 밖으로 나옵니다. 이 전분을 반죽해 익히면 감자전이나 옹심이처럼 쫀득해집니다.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- [오늘의 감자 상식] 메모지 스타일 정보 영역 -->
+        <section class="section-space">
+            <div class="container">
+                <div class="section-head">
+                    <span class="section-kicker">오늘의 감자 상식</span>
+                    <h2 class="section-title">알아 두면 유용한 감자 보관과 손질 메모</h2>
+                    <p class="section-desc">신선하게 오래 보관하고 안전하고 맛있게 요리하는 기본 수칙입니다.</p>
+                </div>
+
+                <div class="memo-grid">
+                    <article class="memo-note">
+                        <h3>감자 보관 방법</h3>
+                        <ul class="memo-list">
+                            <li>빛이 들지 않고 통풍이 잘되는 서늘한 실온(약 8~10도)에 보관하세요.</li>
+                            <li>냉장고에 넣으면 전분이 당분으로 변해 식감이 떨어지고 조리 시 색이 어두워집니다.</li>
+                            <li>종이 상자에 사과 한 알을 함께 넣어 두면 감자 싹이 트는 속도를 늦춰 줍니다.</li>
+                        </ul>
+                    </article>
+
+                    <article class="memo-note memo-note--green">
+                        <h3>싹과 녹색 부분 주의</h3>
+                        <ul class="memo-list">
+                            <li>감자가 햇빛을 받으면 껍질이 초록색으로 변하고 싹 주변에 ‘솔라닌’ 성분이 생깁니다.</li>
+                            <li>솔라닌은 열로 가열해도 잘 없어지지 않으므로 조리 전에 칼로 깊고 넉넉하게 도려내야 합니다.</li>
+                            <li>감자 전체가 넓게 초록빛을 띠거나 심하게 물러졌다면 먹지 않는 것이 안전합니다.</li>
+                        </ul>
+                    </article>
+
+                    <article class="memo-note memo-note--cream">
+                        <h3>요리에 맞는 조리 팁</h3>
+                        <ul class="memo-list">
+                            <li>바삭한 구이나 튀김을 만들 때는 썬 감자를 찬물에 5분쯤 담가 표면 전분을 헹구고 물기를 닦아 주세요.</li>
+                            <li>포슬포슬하게 삶고 싶을 때는 찬물부터 감자를 넣고 소금을 조금 더해 서서히 익히는 것이 좋습니다.</li>
+                            <li>감자전을 부칠 때 가라앉은 하얀 전분을 꼭 함께 섞어야 찢어지지 않고 쫀득합니다.</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 요리 도감으로 이어지는 마지막 안내 영역 -->
+        <section class="section-space--tight">
+            <div class="container">
+                <div class="next-banner">
+                    <div>
+                        <h2>여덟 가지 감자 요리, 직접 비교해 볼까요?</h2>
+                        <p>움직이는 4단계 요리 과정과 재료·조리 순서, 비교표까지 요리 도감에 모두 정리해 두었습니다.</p>
+                    </div>
+                    <a href="cookbook.html" class="btn btn--butter">요리 도감 펼치기 →</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 공통 푸터 -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div>
+                <p class="footer-brand">포근포근 감자도감</p>
+                <p class="footer-copy">좋아하는 음식 감자를 소개하는 HTML · CSS 웹퍼블리싱 과제 사이트</p>
+            </div>
+            <ul class="footer-nav" aria-label="하단 페이지 이동">
+                <li><a href="index.html">처음</a></li>
+                <li><a href="cookbook.html">요리 도감</a></li>
+                <li><a href="recommend.html">상황별 추천</a></li>
+            </ul>
+        </div>
+    </footer>
+</body>
+</html>
