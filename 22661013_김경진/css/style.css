@@ -1,9 +1,19 @@
 @charset "UTF-8";
 
+@font-face {
+    font-family: "KCCMurukmuruk";
+    src: url("https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_2302@1.0/KCCMurukmuruk.woff2") format("woff2"),
+         url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2302@1.0/KCCMurukmuruk.woff2") format("woff2");
+    font-weight: normal;
+    font-style: normal;
+    font-display: block;
+}
+
 /* =========================================================
    포근이네 감자집 — 공통 스타일시트 (css/style.css)
-   - 순수 HTML5 · CSS3 (JavaScript, SVG 애니메이션 없음)
-   - 폰트: Jua (제목/로고), Gowun Dodum (본문/메뉴)
+   - 순수 HTML5 · CSS3 (JavaScript, SVG 없음)
+   - 폰트: KCCMurukmuruk (로고·큰 제목 포인트),
+           Jua (소제목/버튼), Gowun Dodum (본문/메뉴)
    - 색상: 우유 크림(#fff8f0), 버터 노랑(#ffd859),
            민트 초록(#7ed9a6), 코랄 핑크(#ff7a7a), 코코아 글자(#4a3525)
    - 1920px 모니터 기준 레이아웃 + PC 전체 너비 반응형 대응
@@ -853,23 +863,69 @@ label:focus {
     min-width: 0;
 }
 
-/* 살짝살짝 흔들리는 귀여운 가게 OPEN 팻말 */
+/* 줄에 매달려 살랑살랑 흔들리는 귀여운 나무 판자 OPEN 간판 */
 .open-sign-wrap {
-    margin-bottom: 14px;
+    margin-bottom: 18px;
+    padding-top: 14px;
 }
 
 .open-sign {
+    position: relative;
     display: inline-block;
-    padding: 7px 18px;
-    border-radius: 999px;
-    background-color: #ff7a7a;
-    color: #ffffff;
+    padding: 9px 28px;
+    border-radius: 14px;
+    background:
+        radial-gradient(circle at 13px 50%, #ffe9bd 0, #ffe9bd 3px, #b06f2e 3.5px, transparent 4.5px),
+        radial-gradient(circle at calc(100% - 13px) 50%, #ffe9bd 0, #ffe9bd 3px, #b06f2e 3.5px, transparent 4.5px),
+        repeating-linear-gradient(
+            180deg,
+            rgba(255, 240, 212, 0.16) 0,
+            rgba(255, 240, 212, 0.16) 5px,
+            rgba(166, 102, 42, 0.08) 5px,
+            rgba(166, 102, 42, 0.08) 10px
+        ),
+        linear-gradient(180deg, #ebb87d 0%, #dca05d 100%);
+    border: 3px solid #c2813f;
+    color: #fffdf7;
     font-family: "Jua", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
     font-size: 16px;
-    letter-spacing: 0.03em;
-    box-shadow: 0 4px 0 #e25c5c;
-    transform-origin: top center;
+    letter-spacing: 0.04em;
+    text-shadow: 0 1.5px 0 rgba(132, 74, 22, 0.45);
+    box-shadow: inset 0 2px 0 rgba(255, 244, 222, 0.55), 0 5px 0 #b06f2e, 0 10px 18px rgba(176, 111, 46, 0.22);
+    transform-origin: center -16px;
     animation: sign-swing 3s ease-in-out infinite;
+}
+
+/* 간판 위 매달린 노끈 삼각형 */
+.open-sign::before {
+    content: "";
+    position: absolute;
+    top: -13px;
+    left: 50%;
+    width: 22px;
+    height: 22px;
+    margin-left: -11px;
+    border-top: 2.5px solid #c2813f;
+    border-left: 2.5px solid #c2813f;
+    transform: rotate(45deg);
+    border-radius: 3px 0 0 0;
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* 간판 노끈 꼭대기 작은 둥근 나무 못 */
+.open-sign::after {
+    content: "";
+    position: absolute;
+    top: -19px;
+    left: 50%;
+    width: 8px;
+    height: 8px;
+    margin-left: -4px;
+    border-radius: 50%;
+    background-color: #c2813f;
+    box-shadow: 0 1.5px 0 rgba(255, 240, 212, 0.8);
+    pointer-events: none;
 }
 
 .hero-copy h1 {
@@ -1018,11 +1074,66 @@ label:focus {
     animation-delay: 1.2s;
 }
 
+/* 가게 일러스트 아래 버터·허브가 올라간 포근한 으깬 감자 캡션 */
 .hero-caption {
-    margin-top: 12px;
+    position: relative;
+    margin: 28px auto 16px;
+    padding: 15px 38px 13px;
+    width: fit-content;
+    border-radius: 48% 48% 36% 36% / 78% 78% 34% 34%;
+    background: linear-gradient(180deg, #fffbe8 0%, #fff2c9 76%, #f5e2b0 100%);
+    border: 2.5px solid #efd59a;
+    box-shadow:
+        inset 0 4px 0 rgba(255, 255, 255, 0.85),
+        0 5px 0 #ffffff,
+        0 10px 0 #73d49f,
+        0 16px 20px rgba(115, 212, 159, 0.22);
     text-align: center;
-    font-size: 15px;
-    color: #8a6c56;
+    font-family: "Jua", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    font-size: 15.5px;
+    color: #5a3c24;
+    z-index: 1;
+    animation: cloud-caption-float 3.4s ease-in-out infinite;
+}
+
+/* 으깬 감자 꼭대기에 올라간 노란 버터 한 조각 */
+.hero-caption::before {
+    content: "";
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    width: 28px;
+    height: 20px;
+    margin-left: -17px;
+    border-radius: 7px;
+    background: linear-gradient(180deg, #ffeb73 0%, #ffd54a 72%, #f4be2a 100%);
+    border: 2px solid #eab322;
+    box-shadow:
+        inset 0 3px 0 rgba(255, 255, 255, 0.7),
+        0 4px 0 3px rgba(255, 218, 86, 0.45);
+    pointer-events: none;
+}
+
+/* 버터 옆에 꽂힌 귀여운 초록 파슬리 잎 */
+.hero-caption::after {
+    content: "";
+    position: absolute;
+    top: -13px;
+    left: 50%;
+    margin-left: 14px;
+    width: 14px;
+    height: 11px;
+    border-radius: 100% 0 100% 0;
+    background-color: #6fd19c;
+    border: 1.5px solid #4eb87e;
+    transform: rotate(-18deg);
+    box-shadow: -3px 6px 0 -4px #4eb87e;
+    pointer-events: none;
+}
+
+@keyframes cloud-caption-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
 }
 
 /* 식감 라벨 (메뉴판 구역 제목용) */
@@ -2511,7 +2622,7 @@ label:focus {
     display: grid;
     grid-template-columns: 440px 1fr;
     gap: 36px;
-    align-items: start;
+    align-items: stretch;
     background-color: #ffffff;
     border: 2px solid #fce7cc;
     border-radius: 28px;
@@ -2531,6 +2642,8 @@ label:focus {
 
 .dish-body {
     min-width: 0;
+    display: flex;
+    flex-direction: column;
 }
 
 .menu-no {
@@ -5282,6 +5395,778 @@ label:focus {
 
     .top-label {
         font-size: 14px;
+    }
+}
+
+/* =========================================================
+   9. 로고·메인 제목 포인트 폰트 & 메뉴판 감열지 영수증 (cookbook.html)
+   ========================================================= */
+/* 로고·큰 제목·당첨 메뉴명에 KCC무럭무럭체 포인트 적용 */
+.site-title,
+.hero-copy h1,
+.sub-hero h1,
+.jp-info h2,
+.footer-brand,
+.rc-logo {
+    font-family: "KCCMurukmuruk", "Jua", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+}
+
+/* 로고 ‘감자집’ 위 은은하게 피어오르는 미니 김 모션 */
+.site-title span {
+    position: relative;
+    display: inline-block;
+}
+
+.site-title span::before,
+.site-title span::after {
+    content: "";
+    position: absolute;
+    top: -11px;
+    width: 6px;
+    height: 11px;
+    border-left: 2.2px solid rgba(255, 138, 118, 0.72);
+    border-radius: 50%;
+    pointer-events: none;
+    animation: mini-text-steam 2.4s ease-in-out infinite;
+}
+
+.site-title span::before {
+    left: 28%;
+    animation-delay: 0s;
+}
+
+.site-title span::after {
+    left: 62%;
+    border-left-color: rgba(242, 184, 75, 0.78);
+    animation-delay: 1.1s;
+}
+
+/* 메인 제목 강조 단어 위 모락모락 S자 김 모션 */
+.steam-word {
+    position: relative;
+    display: inline-block;
+    color: #e6644e;
+}
+
+.txt-steam {
+    position: absolute;
+    top: -18px;
+    width: 10px;
+    height: 22px;
+    pointer-events: none;
+    opacity: 0;
+    animation: text-steam-rise 2.6s ease-in-out infinite;
+}
+
+.txt-steam::before,
+.txt-steam::after {
+    content: "";
+    position: absolute;
+    width: 7px;
+    height: 11px;
+    border-radius: 50%;
+}
+
+.txt-steam::before {
+    top: 0;
+    left: 1px;
+    border-left: 2.6px solid rgba(242, 163, 107, 0.82);
+}
+
+.txt-steam::after {
+    bottom: 0;
+    left: 2px;
+    border-right: 2.6px solid rgba(242, 163, 107, 0.82);
+}
+
+.txt-steam.ts-1 {
+    left: 18%;
+    animation-delay: 0s;
+}
+
+.txt-steam.ts-2 {
+    left: 48%;
+    top: -22px;
+    animation-delay: 0.8s;
+}
+
+.txt-steam.ts-2::before,
+.txt-steam.ts-2::after {
+    border-left-color: rgba(255, 138, 122, 0.78);
+    border-right-color: rgba(255, 138, 122, 0.78);
+}
+
+.txt-steam.ts-3 {
+    left: 76%;
+    animation-delay: 1.6s;
+}
+
+@keyframes text-steam-rise {
+    0% {
+        opacity: 0;
+        transform: translateY(8px) translateX(-2px) scale(0.75);
+    }
+    30% {
+        opacity: 0.9;
+    }
+    65% {
+        opacity: 0.65;
+        transform: translateY(-7px) translateX(3px) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-18px) translateX(-2px) scale(1.12);
+    }
+}
+
+@keyframes mini-text-steam {
+    0% {
+        opacity: 0;
+        transform: translateY(4px) scale(0.75);
+    }
+    40% {
+        opacity: 0.85;
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-9px) translateX(2px) scale(1.08);
+    }
+}
+
+/* 포근이네 감자집 앞으로 통통 걸어와 주문하는 귀여운 손님 모션 */
+.shop-guests {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.guest {
+    position: absolute;
+    bottom: 8%;
+    width: 46px;
+    height: 58px;
+    opacity: 0;
+}
+
+.guest-shadow {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 34px;
+    height: 8px;
+    margin-left: -17px;
+    border-radius: 50%;
+    background-color: rgba(168, 126, 86, 0.28);
+    z-index: 1;
+}
+
+.guest-feet {
+    position: absolute;
+    bottom: 3px;
+    left: 50%;
+    width: 7px;
+    height: 7px;
+    margin-left: -10px;
+    border-radius: 50%;
+    background-color: #6b4b35;
+    box-shadow: 13px 0 0 #6b4b35;
+    z-index: 2;
+}
+
+.guest-body {
+    position: absolute;
+    bottom: 7px;
+    left: 50%;
+    width: 30px;
+    height: 22px;
+    margin-left: -15px;
+    border-radius: 14px 14px 10px 10px;
+    box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.08);
+    z-index: 3;
+}
+
+.guest-head {
+    position: absolute;
+    bottom: 24px;
+    left: 50%;
+    width: 32px;
+    height: 28px;
+    margin-left: -16px;
+    border-radius: 50% 50% 46% 46%;
+    box-shadow: inset -3px -3px 0 rgba(0, 0, 0, 0.06);
+    z-index: 4;
+}
+
+.guest-face {
+    position: absolute;
+    top: 12px;
+    left: 8px;
+    width: 3.5px;
+    height: 3.5px;
+    border-radius: 50%;
+    background-color: #4a3525;
+    box-shadow: 12px 0 0 #4a3525, -2px 3.5px 0 1px #ff9aa2, 14px 3.5px 0 1px #ff9aa2;
+}
+
+.guest-ear {
+    position: absolute;
+    bottom: 46px;
+    z-index: 3;
+}
+
+/* 주문 후 받아 들고 가는 미니 감자 봉투 */
+.guest-bag {
+    position: absolute;
+    right: -8px;
+    bottom: 3px;
+    width: 12px;
+    height: 14px;
+    border-radius: 3px 3px 5px 5px;
+    background-color: #ffd859;
+    border: 1.5px solid #e3a73b;
+    opacity: 0;
+}
+
+.guest-bag::before {
+    content: "";
+    position: absolute;
+    top: -4px;
+    left: 2px;
+    width: 6px;
+    height: 5px;
+    border-radius: 50%;
+    background-color: #f4b86a;
+}
+
+/* 카운터 앞에서 주문할 때 뜨는 미니 반응 말풍선 */
+.guest-bubble {
+    position: absolute;
+    top: -22px;
+    left: 50%;
+    width: 24px;
+    height: 20px;
+    margin-left: -12px;
+    border-radius: 12px;
+    background-color: #ffffff;
+    border: 1.5px solid #f7d6a8;
+    color: #ff7a7a;
+    font-size: 11px;
+    line-height: 17px;
+    text-align: center;
+    box-shadow: 0 3px 8px rgba(180, 128, 76, 0.18);
+    opacity: 0;
+}
+
+/* 손님 1: 민트 옷 입은 흰 토끼 (왼쪽 -> 카운터 좌측 -> 오른쪽 퇴장) */
+.guest--rabbit {
+    left: -12%;
+    animation: guest-walk-left 10s ease-in-out infinite;
+}
+
+.guest--rabbit .guest-head,
+.guest--rabbit .guest-ear {
+    background-color: #fffdf9;
+    border: 1.5px solid #f0dfd0;
+}
+
+.guest--rabbit .guest-ear {
+    width: 9px;
+    height: 18px;
+    border-radius: 99px;
+    bottom: 44px;
+}
+
+.guest--rabbit .ge-l { left: 11px; transform: rotate(-10deg); }
+.guest--rabbit .ge-r { right: 11px; transform: rotate(10deg); }
+
+.guest--rabbit .guest-body {
+    background-color: #7ed9a6;
+}
+
+.guest--rabbit .guest-bubble {
+    animation: guest-bubble-pop 10s ease-in-out infinite;
+}
+
+.guest--rabbit .guest-bag {
+    animation: guest-bag-show 10s ease-in-out infinite;
+}
+
+/* 손님 2: 코랄 옷 입은 곰돌이 (오른쪽 -> 카운터 우측 -> 왼쪽 퇴장) */
+.guest--bear {
+    left: 108%;
+    bottom: 10%;
+    animation: guest-walk-right 11.5s ease-in-out infinite;
+    animation-delay: 2.8s;
+}
+
+.guest--bear .guest-head,
+.guest--bear .guest-ear {
+    background-color: #dba879;
+}
+
+.guest--bear .guest-ear {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    bottom: 44px;
+}
+
+.guest--bear .ge-l { left: 6px; }
+.guest--bear .ge-r { right: 6px; }
+
+.guest--bear .guest-body {
+    background-color: #ff8f85;
+}
+
+.guest--bear .guest-bubble {
+    color: #55b681;
+    animation: guest-bubble-pop 11.5s ease-in-out infinite;
+    animation-delay: 2.8s;
+}
+
+.guest--bear .guest-bag {
+    left: -8px;
+    right: auto;
+    animation: guest-bag-show 11.5s ease-in-out infinite;
+    animation-delay: 2.8s;
+}
+
+/* 손님 3: 하늘 옷 입은 노란 병아리 (왼쪽 -> 카운터 중앙 -> 왼쪽/오른쪽 퇴장) */
+.guest--chick {
+    left: -12%;
+    bottom: 7%;
+    animation: guest-walk-center 12.5s ease-in-out infinite;
+    animation-delay: 6.2s;
+}
+
+.guest--chick .guest-head {
+    background-color: #ffe270;
+}
+
+.guest--chick .guest-crest {
+    position: absolute;
+    bottom: 50px;
+    left: 50%;
+    width: 10px;
+    height: 8px;
+    margin-left: -5px;
+    border-radius: 50% 50% 0 0;
+    background-color: #ff9f68;
+}
+
+.guest--chick .guest-body {
+    background-color: #8fd3f4;
+}
+
+.guest--chick .guest-bubble {
+    color: #f0a524;
+    animation: guest-bubble-pop 12.5s ease-in-out infinite;
+    animation-delay: 6.2s;
+}
+
+.guest--chick .guest-bag {
+    animation: guest-bag-show 12.5s ease-in-out infinite;
+    animation-delay: 6.2s;
+}
+
+/* 통통 걸어와 카운터 앞에서 멈춰 주문하고 기쁘게 나가는 동선 */
+@keyframes guest-walk-left {
+    0% { left: -12%; opacity: 0; transform: translateY(0); }
+    8% { opacity: 1; }
+    16% { transform: translateY(-6px); }
+    24% { left: 26%; transform: translateY(0); }
+    34% { left: 26%; transform: translateY(-5px); }
+    42% { left: 26%; transform: translateY(0); }
+    54% { left: 26%; transform: translateY(-4px); }
+    60% { left: 26%; transform: translateY(0); }
+    72% { transform: translateY(-6px); }
+    84% { left: 104%; opacity: 1; transform: translateY(0); }
+    92%, 100% { left: 108%; opacity: 0; transform: translateY(0); }
+}
+
+@keyframes guest-walk-right {
+    0% { left: 108%; opacity: 0; transform: translateY(0); }
+    8% { opacity: 1; }
+    16% { transform: translateY(-6px); }
+    25% { left: 64%; transform: translateY(0); }
+    35% { left: 64%; transform: translateY(-5px); }
+    45% { left: 64%; transform: translateY(0); }
+    58% { left: 64%; transform: translateY(-4px); }
+    64% { left: 64%; transform: translateY(0); }
+    76% { transform: translateY(-6px); }
+    86% { left: -8%; opacity: 1; transform: translateY(0); }
+    93%, 100% { left: -14%; opacity: 0; transform: translateY(0); }
+}
+
+@keyframes guest-walk-center {
+    0% { left: -12%; opacity: 0; transform: translateY(0); }
+    8% { opacity: 1; }
+    18% { transform: translateY(-6px); }
+    28% { left: 45%; transform: translateY(0); }
+    38% { left: 45%; transform: translateY(-5px); }
+    48% { left: 45%; transform: translateY(0); }
+    58% { left: 45%; transform: translateY(-4px); }
+    64% { left: 45%; transform: translateY(0); }
+    76% { transform: translateY(-6px); }
+    86% { left: 104%; opacity: 1; transform: translateY(0); }
+    94%, 100% { left: 108%; opacity: 0; transform: translateY(0); }
+}
+
+@keyframes guest-bubble-pop {
+    0%, 24% { opacity: 0; transform: translateY(6px) scale(0.6); }
+    30%, 56% { opacity: 1; transform: translateY(0) scale(1); }
+    62%, 100% { opacity: 0; transform: translateY(-6px) scale(0.8); }
+}
+
+@keyframes guest-bag-show {
+    0%, 48% { opacity: 0; transform: scale(0.5); }
+    54%, 88% { opacity: 1; transform: scale(1); }
+    94%, 100% { opacity: 0; }
+}
+
+.tray-check {
+    position: fixed;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.dish-footer-link {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1.5px dashed #f5dfc0;
+}
+
+.btn-tray {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 24px;
+    border-radius: 999px;
+    background-color: #ffd859;
+    border: 2px solid #f0be38;
+    color: #432d1f;
+    font-family: "Jua", sans-serif;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #e2ad28;
+    transition: transform 0.16s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.16s ease;
+}
+
+.btn-tray:hover {
+    transform: translateY(-2px);
+    background-color: #ffce3b;
+    box-shadow: 0 6px 0 #e2ad28;
+}
+
+.btn-tray:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #e2ad28;
+}
+
+.tray-done {
+    display: none;
+}
+
+.tc-1:checked ~ .texture-group .tray-btn-1,
+.tc-2:checked ~ .texture-group .tray-btn-2,
+.tc-3:checked ~ .texture-group .tray-btn-3,
+.tc-4:checked ~ .texture-group .tray-btn-4,
+.tc-5:checked ~ .texture-group .tray-btn-5,
+.tc-6:checked ~ .texture-group .tray-btn-6,
+.tc-7:checked ~ .texture-group .tray-btn-7,
+.tc-8:checked ~ .texture-group .tray-btn-8 {
+    background-color: #65c994;
+    border-color: #47ad77;
+    color: #ffffff;
+    box-shadow: 0 3px 0 #399665;
+}
+
+.tc-1:checked ~ .texture-group .tray-btn-1 .tray-add,
+.tc-2:checked ~ .texture-group .tray-btn-2 .tray-add,
+.tc-3:checked ~ .texture-group .tray-btn-3 .tray-add,
+.tc-4:checked ~ .texture-group .tray-btn-4 .tray-add,
+.tc-5:checked ~ .texture-group .tray-btn-5 .tray-add,
+.tc-6:checked ~ .texture-group .tray-btn-6 .tray-add,
+.tc-7:checked ~ .texture-group .tray-btn-7 .tray-add,
+.tc-8:checked ~ .texture-group .tray-btn-8 .tray-add {
+    display: none;
+}
+
+.tc-1:checked ~ .texture-group .tray-btn-1 .tray-done,
+.tc-2:checked ~ .texture-group .tray-btn-2 .tray-done,
+.tc-3:checked ~ .texture-group .tray-btn-3 .tray-done,
+.tc-4:checked ~ .texture-group .tray-btn-4 .tray-done,
+.tc-5:checked ~ .texture-group .tray-btn-5 .tray-done,
+.tc-6:checked ~ .texture-group .tray-btn-6 .tray-done,
+.tc-7:checked ~ .texture-group .tray-btn-7 .tray-done,
+.tc-8:checked ~ .texture-group .tray-btn-8 .tray-done {
+    display: inline;
+}
+
+.receipt-band {
+    margin-top: 48px;
+    padding: 68px 0 76px;
+    background-color: #fff3df;
+    border-top: 2px dashed #f2cfa0;
+}
+
+body:has(.receipt-band) .site-footer {
+    margin-top: 0;
+}
+
+.receipt-wrap {
+    display: grid;
+    grid-template-columns: 1fr 460px;
+    gap: 48px;
+    align-items: center;
+}
+
+.receipt-intro h2 {
+    font-size: 34px;
+    margin-bottom: 12px;
+}
+
+.receipt-intro p {
+    color: #6f5442;
+    font-size: 17px;
+    margin-bottom: 24px;
+}
+
+.receipt-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.receipt-paper {
+    position: relative;
+    background-color: #fffef9;
+    padding: 32px 28px 28px;
+    box-shadow: 0 16px 34px rgba(130, 92, 50, 0.14);
+    border-left: 2px solid #f2e4ce;
+    border-right: 2px solid #f2e4ce;
+    color: #432d1f;
+}
+
+/* 순수 CSS 톱니 영수증 가장자리 */
+.receipt-paper::before,
+.receipt-paper::after {
+    content: "";
+    position: absolute;
+    left: -2px;
+    right: -2px;
+    height: 12px;
+    background-size: 20px 12px;
+    background-repeat: repeat-x;
+}
+
+.receipt-paper::before {
+    top: -12px;
+    background-image:
+        linear-gradient(135deg, transparent 50%, #fffef9 50%),
+        linear-gradient(225deg, transparent 50%, #fffef9 50%);
+}
+
+.receipt-paper::after {
+    bottom: -12px;
+    background-image:
+        linear-gradient(315deg, transparent 50%, #fffef9 50%),
+        linear-gradient(45deg, transparent 50%, #fffef9 50%);
+}
+
+.receipt-head {
+    text-align: center;
+    padding-bottom: 16px;
+    margin-bottom: 16px;
+    border-bottom: 2px dashed #d8c2a5;
+}
+
+.rc-logo {
+    font-size: 20px;
+    font-weight: 800;
+    color: #ff7a7a;
+    letter-spacing: 0.08em;
+}
+
+.rc-sub {
+    font-weight: 700;
+    font-size: 16px;
+    margin-top: 2px;
+}
+
+.rc-meta {
+    font-size: 13px;
+    color: #8c6e58;
+    margin-top: 4px;
+}
+
+.rc-empty {
+    text-align: center;
+    padding: 22px 12px;
+    color: #8c6e58;
+    font-size: 15.5px;
+    line-height: 1.65;
+}
+
+.rc-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.rc-item {
+    display: none;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 14px;
+    background-color: #fff7e8;
+    border-radius: 10px;
+    font-size: 15.5px;
+    font-weight: 700;
+    animation: receipt-pop 0.26s ease both;
+}
+
+.rc-tag {
+    font-size: 13px;
+    color: #21734a;
+    background-color: #e4f8ec;
+    padding: 3px 10px;
+    border-radius: 999px;
+}
+
+.tc-1:checked ~ .receipt-band .rc-1,
+.tc-2:checked ~ .receipt-band .rc-2,
+.tc-3:checked ~ .receipt-band .rc-3,
+.tc-4:checked ~ .receipt-band .rc-4,
+.tc-5:checked ~ .receipt-band .rc-5,
+.tc-6:checked ~ .receipt-band .rc-6,
+.tc-7:checked ~ .receipt-band .rc-7,
+.tc-8:checked ~ .receipt-band .rc-8 {
+    display: flex;
+}
+
+.tray-check:checked ~ .receipt-band .rc-empty {
+    display: none;
+}
+
+.rc-foot {
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 2px dashed #d8c2a5;
+    text-align: center;
+}
+
+.rc-note--normal,
+.rc-vip {
+    display: none;
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 12px;
+}
+
+.tray-check:checked ~ .receipt-band .rc-note--normal {
+    display: block;
+    color: #5c4331;
+}
+
+/* 4개 이상 쟁반에 담으면 특별 스탬프 등장 */
+.tray-check:checked ~ .tray-check:checked ~ .tray-check:checked ~ .tray-check:checked ~ .receipt-band .rc-note--normal {
+    display: none;
+}
+
+.tray-check:checked ~ .tray-check:checked ~ .tray-check:checked ~ .tray-check:checked ~ .receipt-band .rc-vip {
+    display: block;
+    color: #c93b3b;
+}
+
+.rc-vip-stamp {
+    display: inline-block;
+    padding: 5px 14px;
+    margin-bottom: 8px;
+    border: 2.5px solid #ff5e5e;
+    border-radius: 10px;
+    color: #ff4757;
+    font-family: "Jua", sans-serif;
+    font-size: 15px;
+    transform: rotate(-3deg);
+}
+
+.rc-barcode {
+    font-family: "Courier New", monospace;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: #a68b72;
+}
+
+.receipt-float-btn {
+    position: fixed;
+    right: 28px;
+    bottom: 104px;
+    z-index: 150;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background-color: #ffffff;
+    border: 3px solid #f4c86a;
+    color: #432d1f;
+    font-family: "Jua", sans-serif;
+    font-size: 14px;
+    line-height: 1.15;
+    box-shadow: 0 6px 0 #e6b432, 0 12px 22px rgba(230, 180, 50, 0.24);
+    transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.receipt-float-btn:hover {
+    transform: translateY(-3px);
+    background-color: #fff3cf;
+}
+
+body:has(.tray-check:checked) .receipt-float-btn {
+    background-color: #7ed9a6;
+    border-color: #ffffff;
+    color: #ffffff;
+    box-shadow: 0 6px 0 #4fb07b, 0 12px 22px rgba(79, 176, 123, 0.34);
+}
+
+@keyframes receipt-pop {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 980px) {
+    .receipt-wrap {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 720px) {
+    .receipt-float-btn {
+        right: 16px;
+        bottom: 80px;
+        width: 54px;
+        height: 54px;
+        font-size: 12px;
     }
 }
 

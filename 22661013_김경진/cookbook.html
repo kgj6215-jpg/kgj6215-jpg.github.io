@@ -6,6 +6,8 @@
     <title>포근이네 감자집 — 메뉴판</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://fastly.jsdelivr.net" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_2302@1.0/KCCMurukmuruk.woff2" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&amp;family=Jua&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
 </head>
@@ -34,10 +36,10 @@
         <div class="container sub-hero-inner">
             <div>
                 <span class="section-kicker">오픈 키친 메뉴판</span>
-                <h1>셰프 포근이의 여덟 가지 감자 메뉴</h1>
+                <h1>셰프 포근이의 여덟 가지 <span class="steam-word">감자 메뉴<span class="txt-steam ts-1" aria-hidden="true"></span><span class="txt-steam ts-2" aria-hidden="true"></span><span class="txt-steam ts-3" aria-hidden="true"></span></span></h1>
                 <p>
                     네 가지 식감으로 정리한 감자 요리와 조리 과정을 확인해 보세요.
-                    조리 모션은 원할 때 접어 두고 레시피만 편하게 읽을 수 있습니다.
+                    먹고 싶은 메뉴를 <strong>‘내 쟁반에 담기’</strong>로 고르면 하단 주문 영수증에 깔끔하게 정리됩니다.
                 </p>
                 <nav class="anchor-bar" aria-label="식감별 메뉴 바로가기">
                     <a href="#crispy" class="anchor-pill">바삭 메뉴</a>
@@ -71,14 +73,24 @@
                     </div>
                 </div>
                 <div class="speech-bubble">
-                    <strong>주방이 보이는 오픈 키친이야.</strong><br>
-                    조리 모션은 필요할 때 ‘접기 / 펼치기’를 눌러 정리해 봐.
+                    <strong>주방이 보이는 오픈 키친이야!</strong><br>
+                    마음에 드는 메뉴마다 ‘내 쟁반에 담기’를 눌러 봐. 맨 아래 영수증에 차곡차곡 찍혀!
                 </div>
             </div>
         </div>
     </section>
 
     <main id="main-content">
+        <form class="tray-form" action="#receipt-box">
+            <input type="checkbox" id="tray-1" class="tray-check tc-1">
+            <input type="checkbox" id="tray-2" class="tray-check tc-2">
+            <input type="checkbox" id="tray-3" class="tray-check tc-3">
+            <input type="checkbox" id="tray-4" class="tray-check tc-4">
+            <input type="checkbox" id="tray-5" class="tray-check tc-5">
+            <input type="checkbox" id="tray-6" class="tray-check tc-6">
+            <input type="checkbox" id="tray-7" class="tray-check tc-7">
+            <input type="checkbox" id="tray-8" class="tray-check tc-8">
+
         <!-- 1. 바삭바삭 메뉴 -->
         <section id="crispy" class="texture-group">
             <div class="container">
@@ -144,7 +156,10 @@
                                 <p>반죽을 숟가락 뒷면으로 얇게 펼쳐 구우면 끝까지 바삭하게 즐길 수 있습니다.</p>
                             </details>
                             <div class="dish-footer-link">
-                                <a href="recommend.html#jackpot" class="btn btn--cream btn--small">메뉴 뽑기에서 보기: 비 오는 날 →</a>
+                                <label for="tray-1" class="btn-tray tray-btn-1">
+                                    <span class="tray-add">+ 내 쟁반에 담기</span>
+                                    <span class="tray-done">✓ 쟁반에 담김!</span>
+                                </label>
                             </div>
                         </div>
                     </article>
@@ -205,7 +220,10 @@
                                 <p>모양을 빚은 뒤 냉동실에 15분만 두었다가 구우면 부서지지 않고 더 바삭합니다.</p>
                             </details>
                             <div class="dish-footer-link">
-                                <a href="recommend.html#jackpot" class="btn btn--cream btn--small">메뉴 뽑기에서 보기: 영화 보는 밤 →</a>
+                                <label for="tray-2" class="btn-tray tray-btn-2">
+                                    <span class="tray-add">+ 내 쟁반에 담기</span>
+                                    <span class="tray-done">✓ 쟁반에 담김!</span>
+                                </label>
                             </div>
                         </div>
                     </article>
@@ -279,7 +297,10 @@
                                 <p>구운 직후 양옆을 살짝 눌러 주면 속살이 봉긋하게 열려 버터가 잘 스며듭니다.</p>
                             </details>
                             <div class="dish-footer-link">
-                                <a href="recommend.html#jackpot" class="btn btn--cream btn--small">메뉴 뽑기에서 보기: 든든한 한 끼 →</a>
+                                <label for="tray-3" class="btn-tray tray-btn-3">
+                                    <span class="tray-add">+ 내 쟁반에 담기</span>
+                                    <span class="tray-done">✓ 쟁반에 담김!</span>
+                                </label>
                             </div>
                         </div>
                     </article>
@@ -339,7 +360,10 @@
                                 <p>우유를 넣은 뒤에는 센 불로 끓이지 않고 가장자리가 살짝 데워질 때 불을 끕니다.</p>
                             </details>
                             <div class="dish-footer-link">
-                                <a href="recommend.html#jackpot" class="btn btn--cream btn--small">메뉴 뽑기에서 보기: 위로가 필요한 날 →</a>
+                                <label for="tray-4" class="btn-tray tray-btn-4">
+                                    <span class="tray-add">+ 내 쟁반에 담기</span>
+                                    <span class="tray-done">✓ 쟁반에 담김!</span>
+                                </label>
                             </div>
                         </div>
                     </article>
@@ -412,7 +436,10 @@
                                 <p>물기를 짠 감자 건더기와 가라앉은 전분을 꼭 함께 치대야 탱글하게 뭉쳐집니다.</p>
                             </details>
                             <div class="dish-footer-link">
-                                <a href="recommend.html#jackpot" class="btn btn--cream btn--small">메뉴 뽑기에서 보기: 쌀쌀한 날 →</a>
+                                <label for="tray-5" class="btn-tray tray-btn-5">
+                                    <span class="tray-add">+ 내 쟁반에 담기</span>
+                                    <span class="tray-done">✓ 쟁반에 담김!</span>
+                                </label>
                             </div>
                         </div>
                     </article>
@@ -472,7 +499,10 @@
                                 <p>반죽을 오래 치대면 질겨지므로 재료가 뭉칠 정도만 가볍게 섞는 것이 좋습니다.</p>
                             </details>
                             <div class="dish-footer-link">
-                                <a href="recommend.html#jackpot" class="btn btn--cream btn--small">메뉴 뽑기에서 보기: 여유로운 주말 →</a>
+                                <label for="tray-6" class="btn-tray tray-btn-6">
+                                    <span class="tray-add">+ 내 쟁반에 담기</span>
+                                    <span class="tray-done">✓ 쟁반에 담김!</span>
+                                </label>
                             </div>
                         </div>
                     </article>
@@ -543,7 +573,10 @@
                                 <p>믹서 대신 매셔로 직접 으깨고 따뜻한 우유를 쓰면 끈적이지 않고 매끄럽습니다.</p>
                             </details>
                             <div class="dish-footer-link">
-                                <a href="recommend.html#jackpot" class="btn btn--cream btn--small">메뉴 뽑기에서 보기: 식사 곁들임 →</a>
+                                <label for="tray-7" class="btn-tray tray-btn-7">
+                                    <span class="tray-add">+ 내 쟁반에 담기</span>
+                                    <span class="tray-done">✓ 쟁반에 담김!</span>
+                                </label>
                             </div>
                         </div>
                     </article>
@@ -604,13 +637,72 @@
                                 <p>감자를 한 김 식힌 뒤 마요네즈를 섞어야 다음 날까지 촉촉하게 유지됩니다.</p>
                             </details>
                             <div class="dish-footer-link">
-                                <a href="recommend.html#jackpot" class="btn btn--cream btn--small">메뉴 뽑기에서 보기: 바쁜 아침 →</a>
+                                <label for="tray-8" class="btn-tray tray-btn-8">
+                                    <span class="tray-add">+ 내 쟁반에 담기</span>
+                                    <span class="tray-done">✓ 쟁반에 담김!</span>
+                                </label>
                             </div>
                         </div>
                     </article>
                 </div>
             </div>
         </section>
+
+        <!-- 포근이네 감자 영수증 주문서 (순수 CSS 체크박스 연동) -->
+        <section id="receipt-box" class="section-space receipt-band">
+            <div class="container">
+                <div class="receipt-wrap">
+                    <div class="receipt-intro">
+                        <span class="section-kicker">포근이네 주문서</span>
+                        <h2>내가 고른 감자 쟁반 영수증</h2>
+                        <p>
+                            위 메뉴판에서 <strong>‘+ 내 쟁반에 담기’</strong>를 누른 메뉴가 오른쪽 감열지 영수증에 실시간으로 찍힙니다.
+                            4가지 이상 담아 보시면 포근이네 특별 스탬프가 등장해요!
+                        </p>
+                        <div class="receipt-actions">
+                            <button type="reset" class="coupon-reset">쟁반 비우기 ↻</button>
+                            <a href="recommend.html" class="btn btn--butter">오늘의 메뉴 뽑기 →</a>
+                        </div>
+                    </div>
+
+                    <div class="receipt-paper">
+                        <div class="receipt-head">
+                            <p class="rc-logo">POGEUNI POTATO SHOP</p>
+                            <p class="rc-sub">포근이네 감자집 · 쟁반 주문 영수증</p>
+                            <p class="rc-meta">NO. 2026-POTATO · 사장님: 포근이 (감자 아님)</p>
+                        </div>
+
+                        <p class="rc-empty">
+                            아직 쟁반이 비어 있어요!<br>
+                            위 메뉴 카드에서 <strong>[+ 내 쟁반에 담기]</strong>를 눌러 원하는 감자 요리를 담아 보세요.
+                        </p>
+
+                        <ul class="rc-list">
+                            <li class="rc-item rc-1"><span class="rc-name">01. 바삭한 감자전</span><span class="rc-tag">바삭 · 25분</span></li>
+                            <li class="rc-item rc-2"><span class="rc-name">02. 황금 해시브라운</span><span class="rc-tag">겉바속촉 · 30분</span></li>
+                            <li class="rc-item rc-3"><span class="rc-name">03. 버터 구운 감자</span><span class="rc-tag">포슬 · 40분</span></li>
+                            <li class="rc-item rc-4"><span class="rc-name">04. 크리미 감자수프</span><span class="rc-tag">부드러움 · 25분</span></li>
+                            <li class="rc-item rc-5"><span class="rc-name">05. 쫀득한 감자옹심이</span><span class="rc-tag">탱글 · 35분</span></li>
+                            <li class="rc-item rc-6"><span class="rc-name">06. 버터 허브 감자뇨키</span><span class="rc-tag">브런치 · 40분</span></li>
+                            <li class="rc-item rc-7"><span class="rc-name">07. 매시드 포테이토</span><span class="rc-tag">사르르 · 25분</span></li>
+                            <li class="rc-item rc-8"><span class="rc-name">08. 상큼한 감자샐러드</span><span class="rc-tag">아삭 · 25분</span></li>
+                        </ul>
+
+                        <div class="rc-foot">
+                            <p class="rc-note rc-note--normal">
+                                <strong>포근이 메모:</strong> 주문 확인 완료! 갓 구운 감자 향 가득 담아 준비할게요.
+                            </p>
+                            <div class="rc-vip">
+                                <span class="rc-vip-stamp">감자 원정대 인증</span>
+                                <p><strong>사장님 감동:</strong> 4가지 이상 고르시다니 위장이 감자창고시네요! 버터 1조각 무료 서비스 나갑니다.</p>
+                            </div>
+                            <p class="rc-barcode" aria-hidden="true">||| || |||| | ||| || |||| |||</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        </form>
     </main>
 
     <!-- 공통 푸터 -->
@@ -630,7 +722,8 @@
         </div>
     </footer>
 
-    <!-- 맨 위로 이동하는 귀여운 포근이 TOP 버튼 -->
+    <!-- 영수증 바로가기 + 맨 위로 TOP 버튼 -->
+    <a href="#receipt-box" class="receipt-float-btn" aria-label="내 쟁반 영수증 보러 가기">영수증</a>
     <a href="#top" class="top-btn" aria-label="맨 위로 올라가기">
         <span class="top-arrow" aria-hidden="true">▲</span>
         <span class="top-label">TOP</span>
